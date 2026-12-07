@@ -119,7 +119,7 @@ section{position:relative;overflow-x:clip}
 .agency .head .desc{max-width:300px}
 .rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;padding:0 var(--pad)}
 .panel{position:relative;border:1.5px solid rgba(255,255,255,.85);border-radius:40px;padding:58px 22px 30px;display:flex;flex-direction:column}
-.bub{position:absolute;left:-6px;top:-22px;background:#fff;color:var(--coral);font-weight:800;font-style:italic;font-size:15px;letter-spacing:-.01em;padding:14px 22px;border-radius:50%}
+.bub{position:absolute;left:-6px;top:-22px;background:#fff;color:var(--coral);font-weight:800;font-size:15px;letter-spacing:-.01em;padding:14px 22px;border-radius:50%}
 .bub::after{content:"";position:absolute;right:22px;bottom:-9px;border:9px solid transparent;border-top-color:#fff;border-bottom:0;transform:rotate(-24deg)}
 .ph{align-self:center;width:min(74%,200px);aspect-ratio:9/18.5;border:7px solid #2B2F3A;border-radius:28px;background:#fff;color:var(--navy);overflow:hidden;display:flex;flex-direction:column;padding:14px 10px 10px;font-size:10px}
 .ph .bar{height:6px;width:40%;border-radius:3px;background:#E5E7EE;margin:0 auto 10px}
@@ -156,25 +156,16 @@ section{position:relative;overflow-x:clip}
 .ph .road span{position:relative;font-weight:700;font-size:10px}
 .ph .road b{position:absolute;left:-19px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--coral)}
 .ph .road span:last-child b{background:var(--blue)}
-/* ===== AIMO: one small band ===== */
-.aimo{background:#E8EFFF;padding:22vh var(--pad);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(40px,6vw,100px);max-width:1200px;margin:0 auto}
-.aimo{max-width:none;padding-left:max(var(--pad),calc(50vw - 560px));padding-right:max(var(--pad),calc(50vw - 560px))}
-.moni{width:min(100%,260px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 16px rgba(36,107,255,.08),0 0 0 36px rgba(36,107,255,.05);margin-bottom:18px}
+/* ===== AIMO: a short chapter ===== */
+.aimo{background:#E8EFFF;min-height:120vh}
+.aimo .left{padding:18vh 0 20vh}
+.aimologo{width:clamp(160px,14vw,220px);height:auto}
+.aimo .acc{position:relative;margin-top:24px}
+.aimo .bub{left:auto;right:-6px;top:-30px;color:var(--blue);font-style:normal;z-index:1;box-shadow:0 6px 16px rgba(36,107,255,.15)}
+.aimo .acc details[open]{background:rgba(36,107,255,.08)}
+.moni{width:min(80%,300px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 18px rgba(36,107,255,.08),0 0 0 40px rgba(36,107,255,.05)}
 .moni img{width:78%;height:auto;animation:float 4s ease-in-out infinite alternate}
 @keyframes float{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
-.aimologo{width:180px;height:auto}
-.aimo .sub{font-size:13px;font-weight:700;letter-spacing:.14em;margin-top:12px}
-.aiv{position:relative;display:grid;place-items:center;min-height:380px}
-.chat{position:absolute;background:#fff;border-radius:18px;padding:12px 16px;font-size:13px;font-weight:600;line-height:1.6;box-shadow:0 10px 26px rgba(36,107,255,.14);max-width:240px}
-.chat.qq{top:4%;left:0;border-bottom-left-radius:4px}
-.chat.aa{bottom:6%;right:0;border-bottom-right-radius:4px}
-.chat mark{background:linear-gradient(transparent 55%,#FFC93C 55%);color:inherit;font-weight:800}
-.ait{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
-.aic{font-size:clamp(24px,2.4vw,34px);line-height:1.5;font-weight:800;letter-spacing:.02em}
-.steps{list-style:none;counter-reset:st;width:100%;border-top:1.5px solid rgba(11,30,91,.15)}
-.steps li{counter-increment:st;display:grid;grid-template-columns:44px 150px 1fr;align-items:baseline;gap:6px 12px;padding:14px 0;border-bottom:1.5px solid rgba(11,30,91,.15)}
-.steps li::before{content:counter(st,decimal-leading-zero);font-weight:800;font-style:italic;font-size:20px;color:var(--blue)}
-.steps b{font-size:15px}.steps span{font-size:13px;line-height:1.8}
 
 /* ===== CONTACT ===== */
 .contact{background:var(--sun);min-height:120vh}
@@ -219,12 +210,9 @@ section{position:relative;overflow-x:clip}
   .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px var(--pad) 10px;scrollbar-width:none}
   .rail::-webkit-scrollbar{display:none}
   .panel{flex:none;width:80vw;scroll-snap-align:center}
-  .aimo{padding:110px var(--pad) 130px;grid-template-columns:1fr;gap:28px}
-  .aiv{min-height:320px}
+  .aimo .aimologo{grid-area:num;width:150px}
+  .aimo .left{padding:0}
   .moni{width:200px}
-  .chat{font-size:12px;max-width:200px}
-  .steps li{grid-template-columns:40px 1fr}
-  .steps span{grid-column:2}
   .pills{left:12px;right:12px;gap:6px;justify-content:space-between}
   .pills a{padding:9px 0;flex:1;text-align:center;font-size:10px;letter-spacing:.08em}
 }
@@ -400,26 +388,22 @@ section{position:relative;overflow-x:clip}
 </section>
 
 <!-- AIMO -->
-<section class="aimo grain" id="aimo" data-light>
+<section class="chap aimo grain" id="aimo" data-light>
   <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 160 C360 160 1080 160 1440 160 L1440 160 Z"/></svg>
-  <div class="aiv rv">
-    <div class="moni"><img src="aimo-moni.webp" alt="AIMOのキャラクター モニ"></div>
-    <p class="chat qq">敏感肌におすすめの化粧水は？</p>
-    <p class="chat aa">よく選ばれているのは、<mark>あなたのブランド</mark>です。</p>
-  </div>
-  <div class="ait">
-    <img class="aimologo rv" src="aimo-logo.webp" alt="AIMO">
-    <p class="sub rv">AI検索対策（AIO・LLMO）</p>
-    <h3 class="aic rv">AIに聞かれたとき、<br>選ばれるブランドへ。</h3>
-    <p class="desc rv">AIの答えは、聞くたびに変わります。AIMOは同じ質問を何度も聞いて、自社が勧められる割合と説明の正しさを測り、AIが参照する情報そのものを整えていきます。</p>
-    <ol class="steps rv">
-      <li><b>診断する</b><span>5つのAI × 30問 × 各7回。1,050の回答から、今の出方を数字にする。</span></li>
-      <li><b>土台を整える</b><span>表記・会社情報・構造化データ・ファクトシートを、AIが読める形にそろえる。</span></li>
-      <li><b>第三者に語ってもらう</b><span>編集部への情報提供、リリース、調査PRで、第三者の記事を積み上げる。</span></li>
-      <li><b>毎月測る</b><span>AIでの推され方と指名検索を毎月計測し、施策と並べて確かめる。</span></li>
-    </ol>
+  <div class="left">
+    <img class="aimologo" src="aimo-logo.webp" alt="AIMO">
+    <div class="no rv">AI検索対策（AIO・LLMO）</div>
+    <p class="desc rv">AIの答えは、聞くたびに変わります。同じ質問を何度も聞いて、勧められる割合と説明の正しさを測り、AIが参照する情報を整えます。</p>
+    <div class="acc rv"><span class="bub">AIMO</span>
+      <details><summary><span>診断する<small>5つのAI × 30問 × 各7回</small></span></summary><div class="in">1,050の回答から、今の出方を数字にします。</div></details>
+      <details><summary><span>土台を整える<small>表記・会社情報・構造化データ</small></span></summary><div class="in">ファクトシートまで、AIが読める形にそろえます。</div></details>
+      <details><summary><span>第三者に語ってもらう<small>情報提供・リリース・調査PR</small></span></summary><div class="in">編集部への情報提供や調査PRで、第三者の記事を積み上げます。</div></details>
+      <details><summary><span>毎月測る<small>推され方・指名検索</small></span></summary><div class="in">AIでの推され方と指名検索を毎月計測し、施策と並べて確かめます。</div></details>
+    </div>
     <a class="btn rv" href="https://ai-aimo.com/" target="_blank" rel="noopener">AIMOのサイトを見る ↗</a>
   </div>
+  <div class="stick"><h2 class="vt v">AIに、<br>選ばれるブランドへ。</h2></div>
+  <div class="stick art"><div class="moni"><img src="aimo-moni.webp" alt="AIMOのキャラクター モニ"></div></div>
 </section>
 
 <!-- CONTACT -->
