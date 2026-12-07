@@ -59,13 +59,14 @@ a{color:inherit}
 
 /* A: brands */
 .brands{display:flex;flex-direction:column;gap:3cqw;margin-top:4cqw}
+.brands .big{font-size:2.4cqw}
 .brands span{font-family:var(--font-d);font-weight:900;font-size:2.1cqw;letter-spacing:-.02em;color:var(--sub);opacity:.75}
 .brands small{font-size:.75cqw;color:var(--ghost)}
 
 /* B: chart */
 .panel{background:var(--card);border:1px solid var(--card-line);border-radius:1.2cqw;padding:1.6cqw 1.8cqw;box-shadow:0 1.5cqw 3cqw rgba(0,0,0,.06);transition:border-color .35s,box-shadow .35s}
 .cell:hover .panel{border-color:var(--accent-ink);box-shadow:0 0 0 .25cqw color-mix(in srgb,var(--accent) 45%,transparent),0 1.5cqw 3cqw rgba(0,0,0,.08)}
-.chart{width:100%;height:auto;display:block;margin-top:1cqw;overflow:visible}
+.chart{width:100%;height:5cqw;display:block;margin-top:1cqw;overflow:visible}
 .chart .ln{fill:none;stroke:var(--accent);stroke-width:2.2;transition:stroke .35s}
 .chart .ar{fill:url(#g);opacity:.6;transition:opacity .35s}
 .cell:hover .chart .ar{opacity:1}
@@ -75,9 +76,9 @@ a{color:inherit}
 
 /* C: AIMO */
 .q{border:1px solid var(--card-line);border-radius:.8cqw;padding:1cqw 1.2cqw;font-size:1.05cqw;color:var(--sub);background:var(--card);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ans{margin-top:.8cqw;border:1px solid var(--card-line);border-radius:.8cqw;padding:1.2cqw;font-size:1.05cqw;line-height:1.8;color:var(--fg);background:var(--card);min-height:9.5cqw}
-.ans .ai{display:flex;gap:.5cqw;margin-bottom:.6cqw}
-.ans .ai i{font-style:normal;font-family:var(--font-d);font-size:.7cqw;border:1px solid var(--card-line);border-radius:.4cqw;padding:.2cqw .5cqw;color:var(--sub)}
+.ans{margin-top:.8cqw;border:1px solid var(--card-line);border-radius:.8cqw;padding:1.2cqw;font-size:1.05cqw;line-height:1.8;color:var(--fg);background:var(--card);min-height:6cqw}
+.ans .ai{display:flex;flex-wrap:wrap;gap:.3cqw;margin-bottom:.6cqw}
+.ans .ai i{white-space:nowrap;font-style:normal;font-family:var(--font-d);font-size:.62cqw;border:1px solid var(--card-line);border-radius:.4cqw;padding:.2cqw .4cqw;color:var(--sub)}
 .ans .ai i.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .caret{display:inline-block;width:.5cqw;height:1.1cqw;background:var(--accent);vertical-align:-.15cqw;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -85,9 +86,10 @@ a{color:inherit}
 .cta:hover{color:var(--accent-ink)}
 
 /* F: services table */
-.tbl{width:100%;border-collapse:collapse;font-size:1cqw;margin-top:1cqw}
+.tbl{width:100%;border-collapse:collapse;font-size:1cqw;margin-top:.6cqw}
+.tbl tr:first-child td{border-top:0}
 .tbl th{font-weight:400;color:var(--ghost);text-align:left;font-size:.85cqw;padding:0 0 .8cqw}
-.tbl td{padding:.75cqw 0;border-top:1px solid var(--card-line);vertical-align:middle}
+.tbl td{padding:.55cqw 0;border-top:1px solid var(--card-line);vertical-align:middle}
 .tbl td:first-child{display:flex;align-items:center;gap:.9cqw}
 .ic{width:2.4cqw;height:2.4cqw;border:1px solid var(--card-line);border-radius:.6cqw;display:grid;place-items:center;font-family:var(--font-d);font-size:.75cqw;flex:none}
 .tbl tr:hover .ic{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -111,7 +113,7 @@ a{color:inherit}
 .contact-big:hover .arr{transform:rotate(-45deg);background:#fff;color:var(--accent)}
 
 /* G: globe */
-.globe{position:absolute;right:-4%;bottom:-18%;width:46%;aspect-ratio:1}
+.globe{position:absolute;right:5%;bottom:2%;width:24%;aspect-ratio:1}
 .globe canvas{width:100%;height:100%;display:block}
 
 .note{max-width:1400px;margin:14px auto 0;font-size:11px;color:var(--ghost);line-height:1.7}
@@ -170,10 +172,9 @@ a{color:inherit}
       <div class="h">Creator Marketing</div>
       <div class="p">キャスティングから施策設計・進行・レポートまで一気通貫。</div>
     </div>
-    <div class="cc" style="--x:24;--y:15;--w:47">
+    <div class="cc" style="--x:22.5;--y:16;--w:28">
       <div class="panel">
         <div class="lbl">Campaign Flow</div>
-        <div class="h" style="margin-top:.6cqw">From brief to buzz.</div>
         <svg class="chart" viewBox="0 0 400 110" preserveAspectRatio="none">
           <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#246BFF" stop-opacity=".35"/><stop offset="1" stop-color="#246BFF" stop-opacity="0"/></linearGradient></defs>
           <path class="ar" d="M0,80 C40,70 70,20 110,24 C150,28 170,78 215,72 C245,68 250,44 268,46 C290,48 295,95 330,92 C360,90 375,40 400,30 L400,110 L0,110Z"/>
@@ -186,12 +187,11 @@ a{color:inherit}
 
   <!-- C: AIMO -->
   <div class="cell" data-k="aimo" data-poly="240,300 540,390 660,700 400,820 260,760 170,560">
-    <div class="cc" style="--x:25;--y:40;--w:21">
+    <div class="cc" style="--x:26;--y:39;--w:21">
       <div class="h">AIMO<br>AIに、選ばれる会社へ。</div>
-      <div class="p">主要5AIで、御社がどう紹介されているかを無料診断。</div>
-      <a class="cta" href="https://ai-aimo.com/" target="_blank" rel="noopener">無料AI回答チェック →</a>
+      <a class="cta" href="https://ai-aimo.com/" target="_blank" rel="noopener">主要5AIの回答を無料チェック →</a>
     </div>
-    <div class="cc" style="--x:24;--y:59;--w:27">
+    <div class="cc" style="--x:24.5;--y:54;--w:23">
       <div class="q">GOOD VIBES AGENCYって、どんな会社？</div>
       <div class="ans">
         <div class="ai"><i class="on">ChatGPT</i><i>Gemini</i><i>Claude</i><i>AI Mode</i><i>AIO</i></div>
@@ -202,15 +202,14 @@ a{color:inherit}
 
   <!-- F: services -->
   <div class="cell" data-k="services" data-poly="860,0 1200,0 1200,690 660,700 540,390">
-    <div class="cc" style="--x:74;--y:15;--w:22">
+    <div class="cc" style="--x:74;--y:7;--w:22">
       <div class="h">One team,<br>end to end.</div>
       <div class="p">企画からキャスティング、運用、レポートまで。</div>
     </div>
-    <div class="cc" style="--x:58;--y:36;--w:40">
+    <div class="cc" style="--x:57;--y:24;--w:39">
       <div class="panel">
         <div class="lbl">Services</div>
         <table class="tbl">
-          <tr><th>Name</th><th></th></tr>
           <tr><td><span class="ic">01</span><span><b>Creator Marketing</b><small>Campaigns that move culture.</small></span></td><td>PR / UGC</td></tr>
           <tr><td><span class="ic">02</span><span><b>Talent Management</b><small>We build iconic careers.</small></span></td><td>Talent</td></tr>
           <tr><td><span class="ic">03</span><span><b>Casting</b><small>The right face, always.</small></span></td><td>Casting</td></tr>
@@ -223,7 +222,7 @@ a{color:inherit}
 
   <!-- D: logo -->
   <div class="cell" data-k="logo" data-poly="0,580 170,560 260,760 150,880 0,870">
-    <div class="cc" style="--x:3;--y:66;--w:14"><img class="glogo" src="bento-logo.png" alt="GOOD VIBES AGENCY"></div>
+    <div class="cc" style="--x:6;--y:69;--w:8"><img class="glogo" src="bento-logo.png" alt="GOOD VIBES AGENCY"></div>
   </div>
 
   <!-- E: toggle -->
@@ -294,7 +293,7 @@ document.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click'
 }));
 
 /* ---- typing answer (AIMO) ---- */
-const msg='GOOD VIBES AGENCYは東京のエージェンシーです。インフルエンサーマーケティング、タレントマネジメント、キャスティングを手がけています。';
+const msg='東京のエージェンシー。インフルエンサーマーケティングとタレントマネジメントを手がけています。';
 const el=document.getElementById('typed');let k=0;
 (function type(){el.textContent=msg.slice(0,k);k++;if(k<=msg.length)setTimeout(type,45);else setTimeout(()=>{k=0;type()},4000)})();
 
