@@ -27,9 +27,21 @@ img{display:block}
 .top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:24px;padding:20px clamp(16px,3vw,40px);color:#fff;transition:color .4s}
 .top img{height:16px;filter:invert(1);transition:filter .4s}
 .top.dark{color:var(--navy)}.top.dark img{filter:none}
-.top nav{margin-left:auto;display:flex;gap:28px;font-size:13px;font-weight:500;letter-spacing:.06em}
+.top nav{display:none}
 
-section{min-height:100vh;padding:clamp(88px,10vw,140px) clamp(16px,6vw,96px);position:relative;overflow:hidden}
+section{min-height:100vh;padding:clamp(88px,10vw,140px) clamp(16px,6vw,96px);position:relative;overflow-x:clip}
+.fv{overflow:hidden}
+/* organic edge that rises into the previous panel */
+.wave{position:absolute;left:0;top:1px;width:100%;height:clamp(70px,10vw,160px);transform:translateY(-100%);display:block;pointer-events:none}
+.me .wave{fill:var(--cream)}.we .wave{fill:var(--coral)}.now .wave{fill:var(--navy)}.vision .wave{fill:var(--blue)}.svc .wave{fill:var(--cream)}.contact .wave{fill:var(--sun)}
+/* stroke colour must not be currentColor: the fill is transparent */
+.me{--sc:var(--navy)}
+.bignum{font-family:var(--sans);font-weight:800;font-size:clamp(110px,15vw,240px);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px var(--sc,#fff);opacity:.9;margin-bottom:clamp(16px,2vw,28px)}
+.pills{position:fixed;left:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,24px);z-index:60;display:flex;gap:8px;color:#fff;transition:color .4s}
+.pills a{border:1.5px solid currentColor;border-radius:99px;padding:8px 16px;font-size:12px;font-weight:700;letter-spacing:.1em;backdrop-filter:blur(6px);transition:background .3s,color .3s}
+.pills a:hover{background:currentColor}.pills a:hover span{color:var(--blue)}
+.pills.dark{color:var(--navy)}
+.fv .copy2{position:absolute;left:clamp(24px,9vw,160px);top:clamp(110px,16vh,170px);font-family:var(--serif);font-weight:700;font-size:clamp(22px,2.2vw,32px);line-height:1.8;letter-spacing:.16em;opacity:0}
 .no{font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.32em}
 .v{writing-mode:vertical-rl;text-orientation:mixed}
 
@@ -74,7 +86,7 @@ section{min-height:100vh;padding:clamp(88px,10vw,140px) clamp(16px,6vw,96px);pos
 .now h2{font-family:var(--serif);font-size:clamp(32px,5vw,80px);line-height:1.35;letter-spacing:.03em;margin-top:28px}
 .now h2 em{font-style:normal;color:var(--sun)}
 .now .l2{font-size:clamp(15px,1.3vw,19px);line-height:2;margin-top:28px;opacity:.85}
-.now .sig{font-weight:800;font-size:clamp(34px,7.4vw,124px);letter-spacing:-.035em;line-height:.95;margin-top:clamp(48px,8vw,110px);color:var(--blue)}
+.now .sig{font-weight:800;font-size:clamp(64px,13vw,220px);letter-spacing:-.04em;line-height:.95;margin-top:clamp(48px,8vw,110px);color:var(--blue);white-space:nowrap}
 
 /* ===== VISION ===== */
 .vision{background:var(--blue);color:#fff}
@@ -111,6 +123,8 @@ section{min-height:100vh;padding:clamp(88px,10vw,140px) clamp(16px,6vw,96px);pos
 .note{position:absolute;right:clamp(16px,6vw,96px);bottom:28px;font-size:11px;opacity:.7}
 
 @media (max-width:820px){
+  .pills a{padding:7px 12px;font-size:11px}
+  .fv .copy2{left:20px;top:auto;bottom:22vh}
   .top nav{display:none}
   .v{writing-mode:horizontal-tb}
   .fv .copy{right:auto;left:20px;top:96px;font-size:30px;line-height:1.5;letter-spacing:.06em}
@@ -131,17 +145,21 @@ section{min-height:100vh;padding:clamp(88px,10vw,140px) clamp(16px,6vw,96px);pos
   <a href="./"><img src="gva-logo.png" alt="GOOD VIBES AGENCY"></a>
   <nav><a href="#me">Story</a><a href="#vision">Vision</a><a href="#svc">Service</a><a href="#contact">Contact</a></nav>
 </header>
+<nav class="pills" aria-label="ページ内メニュー"><a href="#me"><span>STORY</span></a><a href="#vision"><span>VISION</span></a><a href="#svc"><span>SERVICE</span></a><a href="#contact"><span>CONTACT</span></a></nav>
 
 <!-- FV: a night festival, drawn in GVA blue -->
 <section class="fv grain">
   <svg class="scene" id="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   <h1 class="copy v rv in">人生を変える体験を、<br>仕掛ける。</h1>
+  <p class="copy2 v">人生は、情報では変わらない。<br>体験で変わる。</p>
   <div class="en">GOOD VIBES AGENCY — TOKYO</div>
 </section>
 
 <!-- 01 ME -->
 <section class="me grain" id="me" data-light>
+  <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 160 C360 160 1080 160 1440 160 L1440 160 Z"/></svg>
   <div class="head">
+    <div class="bignum">01</div>
     <div class="no rv">01 · ME</div>
     <h2 class="rv d1">人を動かすのは、<br>いつも体験だった。</h2>
     <svg class="ill rv d2" viewBox="0 0 420 300" aria-hidden="true">
@@ -152,7 +170,7 @@ section{min-height:100vh;padding:clamp(88px,10vw,140px) clamp(16px,6vw,96px);pos
       <path d="M0 300 Q60 230 130 262 Q200 220 270 258 Q340 226 420 268 V300Z" fill="#0B1E5B"/>
     </svg>
   </div>
-  <div class="body v rv d2">
+  <div class="body v">
     <p>小さいころ。地元の公園で、<br>年に一度だけ開かれる小さなお祭りに行った。</p>
     <p>知らない大人たちが笑い合い、<br>子どもが走り回り、<br>街じゅうがひとつになっていた。</p>
     <p>あの日の景色が、今もGVAの原点にある。<br>人を動かすのは、いつも体験だった。</p>
@@ -162,28 +180,33 @@ section{min-height:100vh;padding:clamp(88px,10vw,140px) clamp(16px,6vw,96px);pos
 
 <!-- 02 WE -->
 <section class="we grain">
+  <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 160 C360 160 1080 160 1440 160 L1440 160 Z"/></svg>
+  <div class="bignum">02</div>
   <div class="no rv">02 · WE</div>
   <h2 class="rv d1">広告を見て、人生が変わった人はいますか？</h2>
   <p class="lead rv d2">でも、誰かの本気の体験に動かされて、何かを始めたことは、きっと誰にでもある。</p>
   <div class="exp">
-    <div class="rv"><svg viewBox="0 0 84 84"><path d="M4 70 L30 30 L44 48 L56 34 L80 70Z" fill="#246BFF"/><circle cx="62" cy="18" r="9" fill="#FFC93C"/></svg><p>写真では伝わらなかった、<br>旅先の景色。</p></div>
-    <div class="rv d1"><svg viewBox="0 0 84 84"><rect x="6" y="50" width="72" height="26" rx="6" fill="#0B1E5B"/><path d="M42 10 L20 50 H64Z" fill="#FFC93C" opacity=".85"/><circle cx="22" cy="44" r="7" fill="#FF5A3C"/><circle cx="42" cy="42" r="7" fill="#FF5A3C"/><circle cx="62" cy="44" r="7" fill="#FF5A3C"/></svg><p>友だちに連れられて行った、<br>初めてのライブ。</p></div>
-    <div class="rv d2"><svg viewBox="0 0 84 84"><rect x="30" y="38" width="24" height="40" rx="4" fill="#0B1E5B"/><path d="M33 38 V18 Q42 6 51 14 V38Z" fill="#FF5A3C"/></svg><p>好きな人が使っていた、<br>ひとつの化粧品。</p></div>
+    <div><svg viewBox="0 0 84 84"><path d="M4 70 L30 30 L44 48 L56 34 L80 70Z" fill="#246BFF"/><circle cx="62" cy="18" r="9" fill="#FFC93C"/></svg><p>写真では伝わらなかった、<br>旅先の景色。</p></div>
+    <div><svg viewBox="0 0 84 84"><rect x="6" y="50" width="72" height="26" rx="6" fill="#0B1E5B"/><path d="M42 10 L20 50 H64Z" fill="#FFC93C" opacity=".85"/><circle cx="22" cy="44" r="7" fill="#FF5A3C"/><circle cx="42" cy="42" r="7" fill="#FF5A3C"/><circle cx="62" cy="44" r="7" fill="#FF5A3C"/></svg><p>友だちに連れられて行った、<br>初めてのライブ。</p></div>
+    <div><svg viewBox="0 0 84 84"><rect x="30" y="38" width="24" height="40" rx="4" fill="#0B1E5B"/><path d="M33 38 V18 Q42 6 51 14 V38Z" fill="#FF5A3C"/></svg><p>好きな人が使っていた、<br>ひとつの化粧品。</p></div>
   </div>
   <p class="tail rv">私たちはみんな、情報ではなく、体験で動いてきた。</p>
 </section>
 
 <!-- 03 NOW -->
 <section class="now grain">
+  <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 160 C360 160 1080 160 1440 160 L1440 160 Z"/></svg>
+  <div class="bignum">03</div>
   <div class="no rv">03 · NOW</div>
   <p class="l1 rv d1">AIで情報も広告もあふれ、見られても人が動かない時代が来た。</p>
   <h2 class="rv d2">だから、人が本当に動く<br><em>体験を仕掛ける側</em>に立つ。</h2>
   <p class="l2 rv d3">商品から、ブランドへ。ブランドから、街へ。<br>体験で人が動く瞬間を、ひとつずつ増やしていく。</p>
-  <div class="sig rv">That’s GOOD<br>VIBES AGENCY.</div>
+  <div class="sig">That’s GOOD VIBES AGENCY.</div>
 </section>
 
 <!-- VISION / MISSION / VALUES -->
 <section class="vision grain" id="vision">
+  <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 160 C360 160 1080 160 1440 160 L1440 160 Z"/></svg>
   <div class="no rv">VISION</div>
   <h2 class="rv d1">世界を、<br>GOOD VIBESにする。</h2>
   <p class="sub rv d2">GOOD VIBESとは、人が前向きに動き出している空気のこと。社名そのものが、目指す世界。</p>
@@ -200,22 +223,24 @@ section{min-height:100vh;padding:clamp(88px,10vw,140px) clamp(16px,6vw,96px);pos
 
 <!-- SERVICES -->
 <section class="svc grain" id="svc" data-light>
+  <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 160 C360 160 1080 160 1440 160 L1440 160 Z"/></svg>
   <div class="no rv">SERVICE</div>
   <h2 class="rv d1">PRとエージェンシーの両輪で、<br>人が実際に動く体験をつくる。</h2>
   <div class="grid">
-    <div class="card c-blue rv"><span class="n">01 · EVENT</span><h3>イベント集客</h3><p>展示会・POPUP・新店OPENにインフルエンサーを集客。</p><div class="big">500<small>1イベントの最大動員数</small></div></div>
-    <div class="card c-coral rv d1"><span class="n">02 · CASTING</span><h3>キャスティング</h3><p>目的に合う人を、リストにしてご提案。</p><div class="big">4,500+<small>インフルエンサーネットワーク</small></div></div>
-    <div class="card c-sun rv d2"><span class="n">03 · UGC</span><h3>100UGC 口コミ施策</h3><p>ナノインフルエンサーで、広告感のない口コミを量産。</p><div class="big">×8<small>エンゲージメント率（大型比）</small></div></div>
-    <div class="card c-navy rv d3"><span class="n">04 · REVIEW</span><h3>@cosme・LIPS・Amazon</h3><p>一般モニターで、レビューを積み上げる。</p><div class="big">1,000+<small>登録モニター</small></div></div>
-    <div class="card c-coral rv"><span class="n">05 · TRAVEL</span><h3>旅の協賛企画</h3><p>ブランド×旅行×インフルエンサーの海外タイアップ。</p><div class="big">40<small>1企画あたりの投稿本数</small></div></div>
-    <div class="card c-sun rv d1"><span class="n">06 · SNS</span><h3>PROSTA</h3><p>社員を、社内インフルエンサーに育てる。</p><div class="big">4,285%<small>半年でのフォロワー増加（事例）</small></div></div>
-    <div class="card c-navy rv d2"><span class="n">07 · AGENCY</span><h3>インフルエンサーエージェンシー</h3><p>所属インフルエンサーの育成とマネジメント。</p><span class="soon">COMING SOON</span></div>
-    <a class="card c-blue rv d3" href="https://ai-aimo.com/" target="_blank" rel="noopener"><span class="n">08 · AI SEARCH</span><h3>AIMO ↗</h3><p>AI検索対策（AIO・LLMO）。5つのAIでの見え方を毎週計測。</p><div class="big">5<small>計測するAI</small></div></a>
+    <div class="card c-blue"><span class="n">01 · EVENT</span><h3>イベント集客</h3><p>展示会・POPUP・新店OPENにインフルエンサーを集客。</p><div class="big">500<small>1イベントの最大動員数</small></div></div>
+    <div class="card c-coral"><span class="n">02 · CASTING</span><h3>キャスティング</h3><p>目的に合う人を、リストにしてご提案。</p><div class="big">4,500+<small>インフルエンサーネットワーク</small></div></div>
+    <div class="card c-sun"><span class="n">03 · UGC</span><h3>100UGC 口コミ施策</h3><p>ナノインフルエンサーで、広告感のない口コミを量産。</p><div class="big">×8<small>エンゲージメント率（大型比）</small></div></div>
+    <div class="card c-navy"><span class="n">04 · REVIEW</span><h3>@cosme・LIPS・Amazon</h3><p>一般モニターで、レビューを積み上げる。</p><div class="big">1,000+<small>登録モニター</small></div></div>
+    <div class="card c-coral"><span class="n">05 · TRAVEL</span><h3>旅の協賛企画</h3><p>ブランド×旅行×インフルエンサーの海外タイアップ。</p><div class="big">40<small>1企画あたりの投稿本数</small></div></div>
+    <div class="card c-sun"><span class="n">06 · SNS</span><h3>PROSTA</h3><p>社員を、社内インフルエンサーに育てる。</p><div class="big">4,285%<small>半年でのフォロワー増加（事例）</small></div></div>
+    <div class="card c-navy"><span class="n">07 · AGENCY</span><h3>インフルエンサーエージェンシー</h3><p>所属インフルエンサーの育成とマネジメント。</p><span class="soon">COMING SOON</span></div>
+    <a class="card c-blue" href="https://ai-aimo.com/" target="_blank" rel="noopener"><span class="n">08 · AI SEARCH</span><h3>AIMO ↗</h3><p>AI検索対策（AIO・LLMO）。5つのAIでの見え方を毎週計測。</p><div class="big">5<small>計測するAI</small></div></a>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section class="contact grain" id="contact" data-light>
+  <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 160 C360 160 1080 160 1440 160 L1440 160 Z"/></svg>
   <div class="no rv">CONTACT</div>
   <h2 class="rv d1">人生を変える体験を、<br>一緒に仕掛けませんか。</h2>
   <a class="btn rv d2" href="mailto:contact@goodvibesagency.tokyo">contact@goodvibesagency.tokyo →</a>
@@ -227,14 +252,16 @@ section{min-height:100vh;padding:clamp(88px,10vw,140px) clamp(16px,6vw,96px);pos
 /* FV scene: night-festival crowd seen from behind, lanterns, fireworks — drawn in code */
 (function(){
   const s=document.getElementById('scene'),NS='http://www.w3.org/2000/svg';
-  const el=(t,a,p=s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+  let P=s;const el=(t,a,p=P)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
   // fireworks
+  P=el('g',{id:'fwg'},s);
   const fw=[[300,230,110,'#FFF4E0',0],[640,150,80,'#FFC93C',-1.6],[1020,260,130,'#FF5A3C',-3.2],[520,340,60,'#FFF4E0',-2.4]];
   fw.forEach(([x,y,r,c,d])=>{const g=el('g',{class:'fw',style:`transform-origin:${x}px ${y}px;animation-delay:${d}s`});
     for(let i=0;i<28;i++){const a=i/28*Math.PI*2,r1=r*.28,r2=r*(i%2?.82:1);
       el('line',{x1:x+Math.cos(a)*r1,y1:y+Math.sin(a)*r1,x2:x+Math.cos(a)*r2,y2:y+Math.sin(a)*r2,stroke:c,'stroke-width':3,'stroke-linecap':'round'},g);
       el('circle',{cx:x+Math.cos(a)*(r2+8),cy:y+Math.sin(a)*(r2+8),r:2.6,fill:c},g);}});
   // lantern string
+  P=el('g',{id:'lng'},s);
   el('path',{d:'M-20 470 Q360 570 720 520 T1460 480',fill:'none',stroke:'#0B1E5B','stroke-width':2.5});
   const cols=['#FF5A3C','#FFC93C','#FFF4E0'];
   for(let i=0;i<13;i++){const t=i/12,x=-20+t*1480;const y=50+(t<.5?420+(470-420)*(t*2)+Math.sin(t*2*Math.PI)*45:470-40*(t-.5)*2+Math.sin((t-.5)*2*Math.PI)*-30);
@@ -245,6 +272,7 @@ section{min-height:100vh;padding:clamp(88px,10vw,140px) clamp(16px,6vw,96px);pos
     el('rect',{x:x-13,y:y+10,width:26,height:7,rx:2,fill:'#0B1E5B'},g);
     el('rect',{x:x-13,y:y+64,width:26,height:7,rx:2,fill:'#0B1E5B'},g);}
   // crowd from behind: rows of heads + shoulders
+  P=el('g',{id:'crowd'},s);
   const rows=[[700,'#16308A',.9],[770,'#0F2670',1.05],[850,'#0B1E5B',1.25]];
   rows.forEach(([base,c,k],ri)=>{let x=-40+ri*37;
     while(x<1500){const w=(88+((x*7+ri*13)%40))*k,h=w*.62,hr=w*.27;
@@ -256,14 +284,49 @@ section{min-height:100vh;padding:clamp(88px,10vw,140px) clamp(16px,6vw,96px);pos
       x+=w*.86;}});
 })();
 /* header colour follows the panel underneath */
-const hdr=document.querySelector('.top');
-function tone(){const y=hdr.offsetHeight/2;let light=false;
-  document.querySelectorAll('section').forEach(sec=>{const r=sec.getBoundingClientRect();if(r.top<=y&&r.bottom>y)light=sec.hasAttribute('data-light')});
-  hdr.classList.toggle('dark',light)}
+const hdr=document.querySelector('.top'),pills=document.querySelector('.pills');
+function lightAt(y){let l=false;document.querySelectorAll('section').forEach(sec=>{const r=sec.getBoundingClientRect();if(r.top<=y&&r.bottom>y)l=sec.hasAttribute('data-light')});return l}
+function tone(){hdr.classList.toggle('dark',lightAt(30));pills.classList.toggle('dark',lightAt(innerHeight-40))}
 addEventListener('scroll',tone,{passive:true});tone();
 /* scroll reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* scroll-linked motion: pinned FV parallax, rising wave edges, pinned story lines */
+if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  gsap.registerPlugin(ScrollTrigger);
+  document.querySelectorAll('section').forEach((sec,i)=>sec.style.zIndex=i+1);
+  // FV: crowd sinks, lanterns and fireworks drift up, copy hands over to the second line
+  gsap.timeline({scrollTrigger:{trigger:'.fv',start:'top top',end:'+=130%',scrub:1,pin:true}})
+    .to('#crowd',{y:320,ease:'none'},0).to('#lng',{y:-170,ease:'none'},0).to('#fwg',{y:-280,ease:'none'},0)
+    .to('.fv .copy',{y:-120,autoAlpha:0,ease:'power1.in'},0.05)
+    .fromTo('.fv .copy2',{autoAlpha:0,y:90},{autoAlpha:1,y:0,ease:'power2.out'},0.45);
+  // every panel's top edge bulges into a wave as it rises, then settles flat
+  const flat='M0 160 L0 160 C360 160 1080 160 1440 160 L1440 160 Z',wavy='M0 160 L0 70 C380 -30 1060 190 1440 24 L1440 160 Z';
+  document.querySelectorAll('.wave path').forEach(p=>gsap.timeline({scrollTrigger:{trigger:p.closest('section'),start:'top bottom',end:'top 15%',scrub:1}})
+    .to(p,{attr:{d:wavy},ease:'sine.out'}).to(p,{attr:{d:flat},ease:'sine.in'}));
+  // chapter numbers slide in
+  gsap.utils.toArray('.bignum').forEach(n=>gsap.fromTo(n,{xPercent:-40,autoAlpha:0},{xPercent:0,autoAlpha:.9,ease:'none',scrollTrigger:{trigger:n,start:'top 95%',end:'top 45%',scrub:1}}));
+  const mm=gsap.matchMedia();
+  mm.add('(min-width:821px)',()=>{
+    // 01 ME: pin and light up the story one paragraph at a time
+    const ps=gsap.utils.toArray('.me .body p');
+    gsap.timeline({scrollTrigger:{trigger:'.me',start:'top top',end:'+='+ps.length*55+'%',scrub:1,pin:true}})
+      .fromTo(ps,{autoAlpha:.1,y:24},{autoAlpha:1,y:0,stagger:1,ease:'none'});
+  });
+  mm.add('(max-width:820px)',()=>{
+    gsap.utils.toArray('.me .body p').forEach(p=>gsap.fromTo(p,{autoAlpha:.1},{autoAlpha:1,scrollTrigger:{trigger:p,start:'top 85%',end:'top 55%',scrub:1}}));
+  });
+  // 02 WE: experience cards are tossed up into place
+  gsap.fromTo('.exp>div',{y:180,rotate:i=>[-6,4,-3][i],autoAlpha:0},{y:0,rotate:0,autoAlpha:1,stagger:.2,ease:'power2.out',scrollTrigger:{trigger:'.exp',start:'top 100%',end:'top 45%',scrub:1}});
+  // 03 NOW: the signature slides across
+  gsap.fromTo('.now .sig',{xPercent:15},{xPercent:-45,ease:'none',scrollTrigger:{trigger:'.now',start:'top bottom',end:'bottom top',scrub:1}});
+  // services: cards rise with a slight tilt
+  gsap.utils.toArray('.card').forEach((c,i)=>gsap.fromTo(c,{y:140,rotate:i%2?3:-3,autoAlpha:0},{y:0,rotate:0,autoAlpha:1,ease:'power2.out',scrollTrigger:{trigger:c,start:'top 105%',end:'top 70%',scrub:1}}));
+}
 </script>
 </body>
 </html>
