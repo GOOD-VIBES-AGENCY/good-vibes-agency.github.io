@@ -12,12 +12,12 @@
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
   --gap:#F2F2F0;--cell:#E4E4E1;--cell-h:#EAEAE7;--fg:#141414;--sub:#5E5E5A;--ghost:#9A9A94;
-  --card:#EFEFEC;--card-line:#BDBDB7;--accent:#C7FF4F;--accent-ink:#3C5A00;--globe:#141414;
+  --card:#EFEFEC;--card-line:#BDBDB7;--accent:#246BFF;--accent-ink:#246BFF;--globe:#141414;
   --font-d:'Unbounded',sans-serif;--font-j:'Noto Sans JP',sans-serif;
 }
 :root[data-theme="dark"]{
   --gap:#050505;--cell:#161616;--cell-h:#1C1C1C;--fg:#F2F2EE;--sub:#A3A39C;--ghost:#6C6C66;
-  --card:#1E1E1E;--card-line:#3A3A37;--accent:#C7FF4F;--accent-ink:#C7FF4F;--globe:#F2F2EE;
+  --card:#1E1E1E;--card-line:#3A3A37;--accent:#246BFF;--accent-ink:#4F8BFF;--globe:#F2F2EE;
 }
 html,body{background:var(--gap);color:var(--fg);transition:background .5s,color .5s}
 body{font-family:var(--font-j);-webkit-font-smoothing:antialiased;min-height:100vh}
@@ -35,15 +35,17 @@ a{color:inherit}
 .bento{position:relative;width:100%;max-width:1400px;margin:0 auto;aspect-ratio:1200/1000;container-type:inline-size}
 .cell{position:absolute;inset:0;background:var(--cell);transition:background .35s}
 .cell:hover{background:var(--cell-h)}
+.cell.blue{background:var(--accent);color:#fff}.cell.blue:hover{background:#1A5CF0}.cell.blue .lbl{color:rgba(255,255,255,.7)}
+.cell.blue .contact-big .arr{background:#fff;color:var(--accent)}
 .cc{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%)}
 .h{font-family:var(--font-d);font-weight:400;font-size:1.45cqw;letter-spacing:-.005em;line-height:1.3}
 .p{font-size:1.15cqw;line-height:1.75;color:var(--sub);margin-top:.6cqw}
 .lbl{font-family:var(--font-d);font-size:.8cqw;letter-spacing:.18em;text-transform:uppercase;color:var(--ghost)}
 .big{font-family:var(--font-d);font-weight:300;font-size:3.1cqw;letter-spacing:-.02em;line-height:1}
-.big sup{font-size:.45em;color:var(--ghost);vertical-align:top}
+.big sup{font-size:.45em;color:var(--accent);vertical-align:top}
 
 /* A: brands */
-.brands{display:flex;flex-direction:column;gap:3.2cqw;margin-top:4cqw}
+.brands{display:flex;flex-direction:column;gap:3cqw;margin-top:4cqw}
 .brands span{font-family:var(--font-d);font-weight:900;font-size:2.1cqw;letter-spacing:-.02em;color:var(--sub);opacity:.75}
 .brands small{font-size:.75cqw;color:var(--ghost)}
 
@@ -51,8 +53,8 @@ a{color:inherit}
 .panel{background:var(--card);border:1px solid var(--card-line);border-radius:1.2cqw;padding:1.6cqw 1.8cqw;box-shadow:0 1.5cqw 3cqw rgba(0,0,0,.06);transition:border-color .35s,box-shadow .35s}
 .cell:hover .panel{border-color:var(--accent-ink);box-shadow:0 0 0 .25cqw color-mix(in srgb,var(--accent) 45%,transparent),0 1.5cqw 3cqw rgba(0,0,0,.08)}
 .chart{width:100%;height:auto;display:block;margin-top:1cqw;overflow:visible}
-.chart .ln{fill:none;stroke:var(--fg);stroke-width:2.2;transition:stroke .35s}
-.chart .ar{fill:url(#g);opacity:.0;transition:opacity .35s}
+.chart .ln{fill:none;stroke:var(--accent);stroke-width:2.2;transition:stroke .35s}
+.chart .ar{fill:url(#g);opacity:.6;transition:opacity .35s}
 .cell:hover .chart .ar{opacity:1}
 .cell:hover .chart .ln{stroke:var(--accent-ink)}
 .pill{font-family:var(--font-d);font-size:10px;fill:var(--fg)}
@@ -63,8 +65,8 @@ a{color:inherit}
 .ans{margin-top:.8cqw;border:1px solid var(--card-line);border-radius:.8cqw;padding:1.2cqw;font-size:1.05cqw;line-height:1.8;color:var(--fg);background:var(--card);min-height:9.5cqw}
 .ans .ai{display:flex;gap:.5cqw;margin-bottom:.6cqw}
 .ans .ai i{font-style:normal;font-family:var(--font-d);font-size:.7cqw;border:1px solid var(--card-line);border-radius:.4cqw;padding:.2cqw .5cqw;color:var(--sub)}
-.ans .ai i.on{background:var(--fg);color:var(--gap);border-color:var(--fg)}
-.caret{display:inline-block;width:.5cqw;height:1.1cqw;background:var(--fg);vertical-align:-.15cqw;animation:blink 1s steps(1) infinite}
+.ans .ai i.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.caret{display:inline-block;width:.5cqw;height:1.1cqw;background:var(--accent);vertical-align:-.15cqw;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .cta{display:inline-block;margin-top:1.2cqw;font-family:var(--font-d);font-size:.9cqw;letter-spacing:.06em;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.2cqw}
 .cta:hover{color:var(--accent-ink)}
@@ -75,7 +77,7 @@ a{color:inherit}
 .tbl td{padding:.75cqw 0;border-top:1px solid var(--card-line);vertical-align:middle}
 .tbl td:first-child{display:flex;align-items:center;gap:.9cqw}
 .ic{width:2.4cqw;height:2.4cqw;border:1px solid var(--card-line);border-radius:.6cqw;display:grid;place-items:center;font-family:var(--font-d);font-size:.75cqw;flex:none}
-.tbl tr:hover .ic{background:var(--accent);border-color:var(--accent);color:#141414}
+.tbl tr:hover .ic{background:var(--accent);border-color:var(--accent);color:#fff}
 .tbl b{font-weight:700;display:block}
 .tbl small{color:var(--ghost);font-size:.8cqw}
 .tbl td:last-child{color:var(--sub);font-family:var(--font-d);font-size:.8cqw;text-align:right}
@@ -93,7 +95,7 @@ a{color:inherit}
 /* H: contact */
 .contact-big{font-family:var(--font-d);font-weight:700;font-size:2.2cqw;letter-spacing:-.02em;text-decoration:none;display:inline-flex;align-items:center;gap:.8cqw}
 .contact-big .arr{display:inline-grid;place-items:center;width:3cqw;height:3cqw;border-radius:50%;background:var(--fg);color:var(--gap);font-size:1.3cqw;transition:transform .3s,background .3s}
-.contact-big:hover .arr{transform:rotate(-45deg);background:var(--accent);color:#141414}
+.contact-big:hover .arr{transform:rotate(-45deg);background:#fff;color:var(--accent)}
 
 /* G: globe */
 .globe{position:absolute;right:-4%;bottom:-18%;width:46%;aspect-ratio:1}
@@ -107,7 +109,7 @@ a{color:inherit}
   .cell{position:relative;inset:auto;clip-path:none!important;border-radius:22px;padding:24px 22px;overflow:hidden}
   .cc{position:static;width:auto}
   .h{font-size:16px}.p{font-size:13px;margin-top:6px}.lbl{font-size:9px}.big{font-size:34px}
-  .brands{flex-direction:row;flex-wrap:wrap;gap:14px 22px;margin-top:18px}.brands span{font-size:20px}.brands small{font-size:10px;width:100%}
+  .brands{flex-direction:row;flex-wrap:wrap;gap:18px 26px;margin-top:18px}
   .panel{border-radius:14px;padding:16px;margin-top:16px}
   .q,.ans{font-size:13px;border-radius:10px;padding:12px}.ans{min-height:150px;margin-top:8px}.ans .ai i{font-size:9px;padding:2px 6px;border-radius:5px}
   .caret{width:6px;height:14px}
@@ -138,8 +140,12 @@ a{color:inherit}
   <!-- A: brands -->
   <div class="cell" data-k="brands" data-poly="0,0 200,0 240,300 170,560 0,580">
     <div class="cc" style="--x:3.2;--y:3.6;--w:13">
-      <div class="h">You are in<br>good company.</div>
-      <div class="brands"><span>BRAND</span><span>BRAND</span><span>BRAND</span><small>※取引先ロゴ（許諾確認後に差し替え）</small></div>
+      <div class="h">Good vibes,<br>by the numbers.</div>
+      <div class="brands">
+        <div><div class="big">10,000<sup>+</sup></div><div class="lbl" style="margin-top:.6cqw">Talent Network</div></div>
+        <div><div class="big">500<sup>+</sup></div><div class="lbl" style="margin-top:.6cqw">Projects Delivered</div></div>
+        <div><div class="big">100<sup>+</sup></div><div class="lbl" style="margin-top:.6cqw">Brand Partners</div></div>
+      </div>
     </div>
   </div>
 
@@ -151,10 +157,10 @@ a{color:inherit}
     </div>
     <div class="cc" style="--x:24;--y:15;--w:47">
       <div class="panel">
-        <div class="lbl">Projects Delivered</div>
-        <div class="big" style="margin-top:.6cqw">500<sup>+</sup></div>
+        <div class="lbl">Campaign Flow</div>
+        <div class="h" style="margin-top:.6cqw">From brief to buzz.</div>
         <svg class="chart" viewBox="0 0 400 110" preserveAspectRatio="none">
-          <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C7FF4F" stop-opacity=".55"/><stop offset="1" stop-color="#C7FF4F" stop-opacity="0"/></linearGradient></defs>
+          <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#246BFF" stop-opacity=".35"/><stop offset="1" stop-color="#246BFF" stop-opacity="0"/></linearGradient></defs>
           <path class="ar" d="M0,80 C40,70 70,20 110,24 C150,28 170,78 215,72 C245,68 250,44 268,46 C290,48 295,95 330,92 C360,90 375,40 400,30 L400,110 L0,110Z"/>
           <path class="ln" d="M0,80 C40,70 70,20 110,24 C150,28 170,78 215,72 C245,68 250,44 268,46 C290,48 295,95 330,92 C360,90 375,40 400,30"/>
           <rect class="pillbg" x="247" y="18" width="42" height="18" rx="9"/><text class="pill" x="268" y="31" text-anchor="middle">UGC</text>
@@ -213,7 +219,7 @@ a{color:inherit}
   </div>
 
   <!-- H: contact -->
-  <div class="cell" data-k="contact" data-poly="150,880 260,760 400,820 460,1000 170,1000">
+  <div class="cell blue" data-k="contact" data-poly="150,880 260,760 400,820 460,1000 170,1000">
     <div class="cc" style="--x:17;--y:85;--w:20">
       <div class="lbl">Work with us</div>
       <a class="contact-big" href="./#contact" style="margin-top:.8cqw">Contact <span class="arr">→</span></a>
@@ -230,7 +236,7 @@ a{color:inherit}
   </div>
 
 </div>
-<p class="note">※ 試作です（本番未反映）。ロゴ・グラフ形状は仮。数値は現行サイト記載の値のみ使用。</p>
+<p class="note">※ 試作です（本番未反映）。グラフ形状は仮。数値は現行サイト記載の値のみ使用。</p>
 </main>
 
 <script>
@@ -291,8 +297,8 @@ const el=document.getElementById('typed');let k=0;
     const proj=p=>{let x=p[0]*ca-p[2]*sa,z=p[0]*sa+p[2]*ca,y=p[1];const y2=y*ct-z*st,z2=y*st+z*ct;return [x,y2,z2]};
     for(const p of pts){const [x,y,z]=proj(p);if(z<0)continue;ctx.globalAlpha=Math.pow(z,1.6)*.85;ctx.beginPath();ctx.arc(c+x*R,c-y*R,S*.0042*(.4+z*.6),0,7);ctx.fill();}
     const [x,y,z]=proj(tky);
-    if(z>0){const ph=(now-t0)/1000%1.6/1.6;ctx.globalAlpha=1-ph;ctx.strokeStyle='#C7FF4F';ctx.lineWidth=S*.004;ctx.beginPath();ctx.arc(c+x*R,c-y*R,S*(.01+ph*.05),0,7);ctx.stroke();
-      ctx.globalAlpha=1;ctx.fillStyle='#C7FF4F';ctx.beginPath();ctx.arc(c+x*R,c-y*R,S*.011,0,7);ctx.fill();}
+    if(z>0){const ph=(now-t0)/1000%1.6/1.6;ctx.globalAlpha=1-ph;ctx.strokeStyle='#246BFF';ctx.lineWidth=S*.004;ctx.beginPath();ctx.arc(c+x*R,c-y*R,S*(.01+ph*.05),0,7);ctx.stroke();
+      ctx.globalAlpha=1;ctx.fillStyle='#246BFF';ctx.beginPath();ctx.arc(c+x*R,c-y*R,S*.011,0,7);ctx.fill();}
     ctx.globalAlpha=1;a+=.0025;requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
