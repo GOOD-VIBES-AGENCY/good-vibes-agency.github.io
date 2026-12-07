@@ -40,7 +40,7 @@ section{position:relative;overflow-x:clip}
 
 /* organic edge that rises into the previous panel */
 .wave{position:absolute;left:0;top:1px;width:100%;height:clamp(70px,10vw,160px);transform:translateY(-100%);display:block;pointer-events:none}
-.me .wave{fill:var(--cream)}.we .wave{fill:var(--coral)}.now .wave{fill:var(--navy)}.vision .wave{fill:var(--blue)}.svc .wave{fill:var(--cream)}.contact .wave{fill:var(--sun)}
+.me .wave{fill:var(--cream)}.we .wave{fill:var(--coral)}.now .wave{fill:var(--navy)}.vision .wave{fill:var(--blue)}.svc .wave{fill:var(--cream)}.agency .wave{fill:var(--coral)}.aimo .wave{fill:#E8EFFF}.contact .wave{fill:var(--sun)}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
@@ -90,32 +90,73 @@ section{position:relative;overflow-x:clip}
 .sigband{background:var(--navy);padding:6vh 0 22vh}
 .sig{font-weight:800;font-size:clamp(64px,13vw,220px);letter-spacing:-.04em;line-height:.95;color:var(--blue);white-space:nowrap}
 
-/* ===== SERVICE: PC = pinned, cards swipe across / phone = cards flow down ===== */
+/* ===== SERVICE (PR): a stacked deck of tall cards; the question above changes with the card ===== */
 .svc{background:var(--cream);height:100vh;min-height:640px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;overflow:hidden}
 .svc .head{padding:0 clamp(24px,4vw,64px) 0 var(--pad);display:flex;gap:clamp(20px,2.4vw,36px);align-items:center;height:100%;position:relative;z-index:2;background:var(--cream)}
 .svc .head .vt{max-height:70vh}
 .svc .head .desc{max-width:220px;font-size:14px}
-.stage{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
-.cap{font-size:13px;font-weight:700;letter-spacing:.2em}.cap b{font-size:22px;letter-spacing:.04em}.cap span{margin-left:14px;border:1.5px solid currentColor;border-radius:99px;padding:4px 10px;font-size:11px}
-.deck{position:relative;width:clamp(280px,26vw,360px);height:min(62vh,480px)}
-.card{position:absolute;inset:0;border-radius:30px;padding:26px 24px;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(11,30,91,.18);will-change:transform}
-.card .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.2em;border:1.5px solid currentColor;border-radius:99px;padding:5px 11px}
-.card .n{font-weight:800;font-size:15px;letter-spacing:.1em;margin-top:18px;opacity:.8}
-.card h3{font-family:var(--serif);font-size:clamp(20px,1.7vw,26px);line-height:1.45;margin-top:8px}
-.card p{font-size:14px;line-height:1.85;margin-top:12px;opacity:.92}
-.card .big{margin-top:auto;padding-top:18px;font-weight:800;font-size:clamp(40px,3.8vw,60px);letter-spacing:-.03em;line-height:1}
-.card .big small{display:block;font-size:12px;font-weight:500;letter-spacing:.04em;margin-top:8px;opacity:.85}
-.card .soon{margin-top:auto;align-self:flex-start;padding:8px 14px;border:1.5px solid currentColor;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.12em}
-.c-blue{background:var(--blue);color:#fff}.c-coral{background:var(--coral);color:#fff}.c-sun{background:var(--sun)}.c-navy{background:var(--navy);color:#fff}
+.stage{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.q{min-height:3.2em;text-align:center;font-weight:700;font-size:clamp(18px,1.6vw,24px);line-height:1.6;letter-spacing:.04em}
+.deck{position:relative;width:clamp(290px,24vw,350px);aspect-ratio:10/15.5;max-height:66vh}
+.card{position:absolute;inset:0;border-radius:26px;overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center;padding:30px 0 34px;box-shadow:0 20px 44px rgba(11,30,91,.22);will-change:transform;
+  background:radial-gradient(120% 70% at 50% 38%,rgba(255,255,255,.22),rgba(255,255,255,0) 60%),var(--bg)}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(11,30,91,.28));pointer-events:none}
+.card>*{position:relative}
+.k-blue{--bg:#3E6FD9}.k-coral{--bg:#E8664A}.k-sun{--bg:#E9B43A}.k-navy{--bg:#24346E}.k-teal{--bg:#3C8C93}.k-plum{--bg:#7468C2}
+.lab{display:flex;flex-direction:column;align-items:center;width:78%}
+.lab span{align-self:stretch;text-align:center;background:rgba(255,244,224,.9);color:var(--navy);font-size:11px;font-weight:700;letter-spacing:.22em;padding:4px 0}
+.lab b{align-self:stretch;text-align:center;background:var(--navy);color:#fff;font-size:clamp(17px,1.4vw,21px);letter-spacing:.06em;padding:8px 6px 9px}
+.card .ic{width:84px;height:84px;margin-top:auto;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.card .big{font-weight:800;font-style:italic;font-size:clamp(46px,4.2vw,64px);letter-spacing:-.04em;line-height:1;margin-top:12px;text-align:center}
+.card .big small{display:block;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.08em;margin-top:8px}
+.mk{margin-top:auto;text-align:center;line-height:2.05;padding:0 16px}
+.mk span{background:rgba(255,244,224,.92);color:var(--navy);font-weight:700;font-size:clamp(13px,1vw,15px);padding:3px 10px;white-space:nowrap;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .swipehint{font-size:12px;font-weight:700;letter-spacing:.2em;opacity:.7}
 
-/* ===== AIMO ===== */
-.aimo{background:#E8EFFF;min-height:150vh}
-.aimologo{width:150px;height:auto}
-.aimo .acc details[open]{background:rgba(36,107,255,.08)}
-.moni{width:min(80%,300px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 18px rgba(36,107,255,.08),0 0 0 40px rgba(36,107,255,.05)}
+/* ===== AGENCY: outlined panels, each with a phone screen ===== */
+.agency{background:var(--coral);color:#fff;padding:18vh 0 20vh;overflow:hidden}
+.agency .head{display:flex;justify-content:center;align-items:center;gap:clamp(24px,3vw,48px);padding:0 var(--pad);margin-bottom:clamp(48px,8vh,90px)}
+.agency .head .desc{max-width:300px}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:0 var(--pad)}
+.panel{position:relative;border:1.5px solid rgba(255,255,255,.85);border-radius:40px;padding:58px 22px 30px;display:flex;flex-direction:column}
+.bub{position:absolute;left:-6px;top:-22px;background:#fff;color:var(--coral);font-weight:800;font-style:italic;font-size:15px;letter-spacing:-.01em;padding:14px 22px;border-radius:50%}
+.bub::after{content:"";position:absolute;right:22px;bottom:-9px;border:9px solid transparent;border-top-color:#fff;border-bottom:0;transform:rotate(-24deg)}
+.ph{align-self:center;width:min(74%,200px);aspect-ratio:9/18.5;border:7px solid #2B2F3A;border-radius:28px;background:#fff;color:var(--navy);overflow:hidden;display:flex;flex-direction:column;padding:14px 10px 10px;font-size:10px}
+.ph .bar{height:6px;width:40%;border-radius:3px;background:#E5E7EE;margin:0 auto 10px}
+.ph .who{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ph .av{width:34px;height:34px;border-radius:50%;flex:none;background:conic-gradient(var(--sun),var(--coral),var(--blue),var(--sun));padding:2px}
+.ph .av i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 38%,#F3C9A8 30%,transparent 31%),radial-gradient(circle at 50% 110%,#24346E 45%,#DCE6FF 46%)}
+.ph .ln{height:5px;border-radius:3px;background:#E5E7EE;margin:3px 0}
+.ph .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:auto}
+.ph .grid i{aspect-ratio:1;border-radius:4px}
+.ph .mem{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.ph .mem i{aspect-ratio:1;border-radius:50%}
+.ph .num{font-weight:800;font-style:italic;font-size:44px;letter-spacing:-.04em;line-height:1;text-align:center;margin-top:auto}
+.ph .num small{display:block;font-style:normal;font-size:9px;letter-spacing:.2em;margin-top:4px}
+.ph .reel{flex:1;border-radius:10px;background:linear-gradient(160deg,var(--blue),#7468C2);position:relative;margin-bottom:8px}
+.ph .reel::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border:12px solid transparent;border-left:18px solid #fff;border-right:0}
+.ph .chart{display:flex;align-items:flex-end;gap:4px;height:46px}
+.ph .chart i{flex:1;border-radius:3px 3px 0 0;background:var(--coral)}
+.ph .msg{max-width:80%;border-radius:14px;padding:7px 10px;margin:4px 0;line-height:1.5;font-weight:600}
+.ph .msg.l{background:#EEF1F8}.ph .msg.r{align-self:flex-end;background:var(--blue);color:#fff}
+.ph.lock{background:#F3F4F8;align-items:center;justify-content:center;gap:10px;font-weight:800;letter-spacing:.18em}
+.ph.lock .lk{width:34px;height:28px;border-radius:6px;background:var(--navy);position:relative;margin-top:14px}
+.ph.lock .lk::before{content:"";position:absolute;left:7px;top:-14px;width:20px;height:18px;border:4px solid var(--navy);border-bottom:0;border-radius:12px 12px 0 0}
+.panel .tail{margin:30px -22px 0;border-top:1.5px solid rgba(255,255,255,.85);position:relative;height:0}
+.panel .tail::before{content:"";position:absolute;left:50%;top:-12px;width:18px;height:18px;background:var(--coral);border-left:1.5px solid rgba(255,255,255,.85);border-top:1.5px solid rgba(255,255,255,.85);transform:translateX(-50%) rotate(45deg)}
+.panel .pn{display:flex;align-items:baseline;gap:20px;margin-top:26px}
+.panel .pn em{font-weight:800;font-size:56px;letter-spacing:-.05em;line-height:.9}
+.panel .pn b{font-size:20px;letter-spacing:.08em}
+.panel p{font-size:14px;line-height:1.95;margin-top:14px}
+
+/* ===== AIMO: one small band ===== */
+.aimo{background:#E8EFFF;padding:22vh var(--pad);display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+.moni{width:180px;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 16px rgba(36,107,255,.08),0 0 0 36px rgba(36,107,255,.05);margin-bottom:18px}
 .moni img{width:78%;height:auto;animation:float 4s ease-in-out infinite alternate}
-@keyframes float{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
+@keyframes float{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+.aimologo{width:180px;height:auto}
+.aimo .sub{font-size:14px;font-weight:700;letter-spacing:.14em}
+.aimo .btn{align-self:center;margin-top:10px}
 
 /* ===== CONTACT ===== */
 .contact{background:var(--sun);min-height:120vh}
@@ -148,8 +189,19 @@ section{position:relative;overflow-x:clip}
   .svc .head .vt{font-size:28px}
   .svc .head .desc{max-width:none;text-align:center}
   .svc .head .no{text-align:center}
-  .stage{height:100vh;gap:16px;padding:84px 0 96px}
-  .deck{width:min(80vw,330px);height:min(52vh,420px)}
+  .stage{height:100vh;gap:22px;padding:76px 0 92px}
+  .q{font-size:16px}
+  .mk span{font-size:12px;padding:2px 8px}
+  .card .big{font-size:44px}
+  .card .ic{width:64px;height:64px}
+  .deck{width:auto;height:min(50vh,420px);aspect-ratio:10/15.5;max-height:none}
+  .agency{padding:110px 0 120px}
+  .agency .head{flex-direction:column}
+  .agency .head .desc{text-align:center}
+  .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px var(--pad) 10px;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .panel{flex:none;width:80vw;scroll-snap-align:center}
+  .aimo{padding:120px var(--pad) 140px}
   .pills{left:12px;right:12px;gap:6px;justify-content:space-between}
   .pills a{padding:9px 0;flex:1;text-align:center;font-size:10px;letter-spacing:.08em}
 }
@@ -273,46 +325,61 @@ section{position:relative;overflow-x:clip}
   </div>
 </section>
 
-<!-- SERVICE -->
+<!-- SERVICE: PR -->
 <section class="svc grain" id="svc" data-light>
   <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 160 C360 160 1080 160 1440 160 L1440 160 Z"/></svg>
   <div class="head">
-    <h2 class="vt v">PRと<br>エージェンシーの<br>両輪で。</h2>
+    <h2 class="vt v">PRで、<br>人を動かす。</h2>
     <div>
-      <div class="no">SERVICE</div>
-      <p class="desc" style="margin-top:18px">人が実際に動く体験を、PRとエージェンシーの両方からつくる。</p>
+      <div class="no">SERVICE · PR</div>
+      <p class="desc" style="margin-top:18px">人が実際に動く体験を、PRでつくる。もうひとつの車輪が、エージェンシー。</p>
     </div>
   </div>
-  <div class="stage"><p class="cap"><b id="capn">01</b> / 08<span id="capt">PR</span></p>
+  <div class="stage"><p class="q" id="q">新店やPOPUPに、<br>人を集めたい。</p>
   <div class="deck" id="deck">
-    <div class="card c-blue"><span class="tag">PR</span><span class="n">01</span><h3>イベント集客</h3><p>展示会・POPUP・新店OPENに、インフルエンサーを集客。来場から投稿、購入まで。</p><div class="big">500<small>1イベントの最大動員数</small></div></div>
-    <div class="card c-coral"><span class="tag">AGENCY</span><span class="n">02</span><h3>キャスティング</h3><p>インフルエンサー・タレントを、目的に合わせてリストでご提案。</p><div class="big">4,500+<small>インフルエンサーネットワーク</small></div></div>
-    <div class="card c-sun"><span class="tag">PR</span><span class="n">03</span><h3>100UGC 口コミ施策</h3><p>ナノインフルエンサー100人が一斉に投稿。広告感のない口コミで話題をつくる。</p><div class="big">×8<small>エンゲージメント率（大型比）</small></div></div>
-    <div class="card c-navy"><span class="tag">PR</span><span class="n">04</span><h3>@cosme・LIPS・Amazon</h3><p>一般モニターで、レビューを積み上げる。</p><div class="big">1,000+<small>登録モニター</small></div></div>
-    <div class="card c-coral"><span class="tag">PR</span><span class="n">05</span><h3>旅の協賛企画</h3><p>ブランド×旅×インフルエンサーで、海外タイアップ。</p><div class="big">40<small>1企画あたりの投稿本数</small></div></div>
-    <div class="card c-sun"><span class="tag">PR</span><span class="n">06</span><h3>PROSTA</h3><p>社員を、社内インフルエンサーに育てる。</p><div class="big">4,285%<small>半年でのフォロワー増加（事例）</small></div></div>
-    <div class="card c-navy"><span class="tag">AGENCY</span><span class="n">07</span><h3>インフルエンサー<br>エージェンシー</h3><p>所属インフルエンサーの育成とマネジメント。</p><div class="big">15<small>所属インフルエンサー（詳細ページ準備中）</small></div></div>
-    <a class="card c-blue" href="#aimo"><span class="tag">NEW</span><span class="n">08</span><h3>AIMO</h3><p>AI検索対策（AIO・LLMO）。5つのAIでの見え方を毎週計測し、選ばれる情報をつくる。</p><div class="big">5<small>計測するAI</small></div></a>
+    <article class="card k-blue" data-q="新店やPOPUPに、<br>人を集めたい。"><div class="lab"><span>PR 01</span><b>イベント集客</b></div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54h48M14 54 32 16l18 38M32 16V6l12 4-12 4M24 54l8-14 8 14"/></svg><div class="big">500<small>1イベントの最大動員数</small></div><p class="mk"><span>展示会・POPUP・新店に</span><br><span>来場から投稿、購入まで。</span></p></article>
+    <article class="card k-coral" data-q="目的に合う人を、<br>見つけたい。"><div class="lab"><span>PR 02</span><b>キャスティング</b></div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8l7 15 16 2-12 11 3 16-14-8-14 8 3-16L9 25l16-2z"/></svg><div class="big">4,500+<small>インフルエンサーネットワーク</small></div><p class="mk"><span>目的に合わせて</span><br><span>リストでご提案。</span></p></article>
+    <article class="card k-teal" data-q="広告っぽくない口コミを、<br>広げたい。"><div class="lab"><span>PR 03</span><b>100UGC 口コミ施策</b></div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14h30v20H20l-8 7v-7H8z"/><path d="M42 24h14v20h-4v7l-8-7H26v-6"/></svg><div class="big">×8<small>エンゲージメント率（大型比）</small></div><p class="mk"><span>ナノインフルエンサー100人が</span><br><span>一斉に投稿。</span></p></article>
+    <article class="card k-plum" data-q="レビューを、<br>積み上げたい。"><div class="lab"><span>PR 04</span><b>@cosme・LIPS・Amazon</b></div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="5"/><path d="M20 22h24M20 32h24M20 42h14"/><path d="M40 44l3 3 7-8"/></svg><div class="big">1,000+<small>登録モニター</small></div><p class="mk"><span>一般モニターで</span><br><span>レビューを積み上げる。</span></p></article>
+    <article class="card k-sun" data-q="ブランドの世界を、<br>旅で伝えたい。"><div class="lab"><span>PR 05</span><b>旅の協賛企画</b></div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 36l50-24-14 40-10-14-12 8 2-14z"/><path d="M32 38 56 12"/></svg><div class="big">40<small>1企画あたりの投稿本数</small></div><p class="mk"><span>ブランド×旅×インフルエンサー</span><br><span>で、海外タイアップ。</span></p></article>
+    <article class="card k-navy" data-q="社員の発信力を、<br>育てたい。"><div class="lab"><span>PR 06</span><b>PROSTA</b></div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 26v12h8l22 12V14L18 26z"/><path d="M18 38l4 14h6l-3-12M48 24c4 2 4 14 0 16"/></svg><div class="big">4,285%<small>半年でのフォロワー増加（事例）</small></div><p class="mk"><span>社員を</span><br><span>社内インフルエンサーに育てる。</span></p></article>
   </div>
   <div class="swipehint">SCROLL ↓</div></div>
 </section>
 
-<!-- AIMO -->
-<section class="chap aimo grain" id="aimo" data-light>
+<!-- SERVICE: AGENCY -->
+<section class="agency grain" id="agency">
   <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 160 C360 160 1080 160 1440 160 L1440 160 Z"/></svg>
-  <div class="left">
-    <img class="aimologo rv" src="aimo-logo.webp" alt="AIMO">
-    <div class="no rv">NEW SERVICE · AI検索対策（AIO・LLMO）</div>
-    <p class="desc rv">商品を調べるとき、検索ではなくAIに聞く人が増えています。AIMOは、AIの回答の中で自社がどう語られているかを測り、選ばれるための情報を整えるサービスです。</p>
-    <div class="acc rv">
-      <details open><summary><span>見え方を、毎週測る。<small>MEASURE</small></span></summary><div class="in">主要な5つのAIで、自社と競合がどう答えられているかを毎週計測します。</div></details>
-      <details><summary><span>足りない情報を、見つける。<small>ANALYZE</small></span></summary><div class="in">AIが参照している情報と、自社が発信している情報のズレを洗い出します。</div></details>
-      <details><summary><span>選ばれる情報を、つくる。<small>IMPROVE</small></span></summary><div class="in">サイト・SNS・口コミまで、AIに引用されやすい形に整えます。</div></details>
+  <div class="head">
+    <h2 class="vt v">発信する人を、<br>育てる。</h2>
+    <div>
+      <div class="no">SERVICE · AGENCY</div>
+      <p class="desc" style="margin-top:18px">インフルエンサーが所属し、育ち、仕事につながる場所。PRと並ぶ、GVAのもうひとつの車輪です。</p>
     </div>
-    <a class="btn rv" href="https://ai-aimo.com/" target="_blank" rel="noopener">AIMO 公式サイト ↗</a>
   </div>
-  <div class="stick"><h2 class="vt v">AIに、<br>選ばれる<br>ブランドへ。</h2></div>
-  <div class="stick art"><div class="moni"><img src="aimo-moni.webp" alt="AIMOのキャラクター モニ"></div></div>
+  <div class="rail">
+    <article class="panel"><span class="bub">AGENCY</span>
+      <div class="ph"><div class="bar"></div><div class="num">15<small>MEMBERS</small></div><div class="mem"><i style="background:#FFC93C"></i><i style="background:#246BFF"></i><i style="background:#FF5A3C"></i><i style="background:#7468C2"></i><i style="background:#3C8C93"></i><i style="background:#FFC93C"></i><i style="background:#246BFF"></i><i style="background:#FF5A3C"></i><i style="background:#7468C2"></i><i style="background:#3C8C93"></i><i style="background:#FFC93C"></i><i style="background:#246BFF"></i><i style="background:#FF5A3C"></i><i style="background:#7468C2"></i><i style="background:#3C8C93"></i></div><div class="ln" style="margin-top:auto;width:60%"></div><div class="ln" style="width:40%"></div></div>
+      <div class="tail"></div><div class="pn"><em>01</em><b>所属</b></div><p>15名のインフルエンサーが所属しています。</p></article>
+    <article class="panel">
+      <div class="ph"><div class="who"><span class="av"><i></i></span><div style="flex:1"><div class="ln" style="width:70%"></div><div class="ln" style="width:45%"></div></div></div><div class="reel"></div><div class="chart"><i style="height:20%"></i><i style="height:32%"></i><i style="height:30%"></i><i style="height:52%"></i><i style="height:68%"></i><i style="height:100%"></i></div></div>
+      <div class="tail"></div><div class="pn"><em>02</em><b>育成</b></div><p>企画・撮影・数字の見方まで。伸びる発信を、一緒につくります。</p></article>
+    <article class="panel">
+      <div class="ph" style="justify-content:flex-end"><div class="who"><span class="av"><i></i></span><div style="flex:1"><div class="ln" style="width:60%"></div></div></div><div style="flex:1"></div><div class="msg l">新商品のPRをお願いしたいです！</div><div class="msg r">ぜひ、やらせてください。</div><div class="msg l">撮影は来週でいかがですか？</div></div>
+      <div class="tail"></div><div class="pn"><em>03</em><b>仕事</b></div><p>ブランドとのタイアップやPR案件を、所属メンバーに届けます。</p></article>
+    <article class="panel">
+      <div class="ph lock"><div class="lk"></div>COMING SOON</div>
+      <div class="tail"></div><div class="pn"><em>04</em><b>メンバー</b></div><p>所属メンバーの紹介ページは、ただいま準備中です。</p></article>
+  </div>
+</section>
+
+<!-- AIMO -->
+<section class="aimo grain" id="aimo" data-light>
+  <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 160 C360 160 1080 160 1440 160 L1440 160 Z"/></svg>
+  <div class="moni rv"><img src="aimo-moni.webp" alt="AIMOのキャラクター モニ"></div>
+  <img class="aimologo rv" src="aimo-logo.webp" alt="AIMO">
+  <p class="sub rv">AI検索対策（AIO・LLMO）</p>
+  <a class="btn rv" href="https://ai-aimo.com/" target="_blank" rel="noopener">AIMOのサイトを見る ↗</a>
 </section>
 
 <!-- CONTACT -->
@@ -404,13 +471,15 @@ if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   gsap.fromTo('.sig',{xPercent:15},{xPercent:-50,ease:'none',scrollTrigger:{trigger:'.sigrow',start:'top bottom',end:'bottom top',scrub:1}});
   // SERVICE: a stacked deck — scrolling flicks the top card up and away, the next one straightens underneath
   function deck(pinEl){
-    const cards=gsap.utils.toArray('#deck .card'),n=cards.length,capn=document.getElementById('capn'),capt=document.getElementById('capt');
-    cards.forEach((c,i)=>{c.style.zIndex=n-i;gsap.set(c,{rotate:i?(i%2?5:-4):0,scale:i?.96:1,yPercent:0});gsap.set(c.children,{autoAlpha:i?0:1})});
+    const cards=gsap.utils.toArray('#deck .card'),n=cards.length,q=document.getElementById('q');let cur=0;
+    cards.forEach((c,i)=>{c.style.zIndex=n-i;gsap.set(c,{rotate:i?(i%2?6:-5):0,x:i?(i%2?14:-14):0,scale:i?.97:1,yPercent:0});gsap.set(c.children,{autoAlpha:i?0:1})});
     const tl=gsap.timeline({scrollTrigger:{trigger:pinEl,start:'top top',end:()=>'+='+(n-1)*innerHeight*.6,scrub:.6,pin:true,invalidateOnRefresh:true,
-      onUpdate:self=>{const k=Math.min(n-1,Math.round(self.progress*(n-1)));capn.textContent=String(k+1).padStart(2,'0');capt.textContent=cards[k].querySelector('.tag').textContent}}});
-    cards.slice(0,-1).forEach((c,i)=>tl.to(c,{yPercent:-150,rotate:i%2?12:-12,ease:'power1.in',duration:1},i).to(cards[i+1],{rotate:0,scale:1,ease:'power1.out',duration:1},i).to(cards[i+1].children,{autoAlpha:1,duration:.5},i+.5));
-    
+      onUpdate:self=>{const k=Math.min(n-1,Math.round(self.progress*(n-1)));if(k!==cur){cur=k;gsap.timeline().to(q,{autoAlpha:0,y:-8,duration:.15}).add(()=>q.innerHTML=cards[k].dataset.q).to(q,{autoAlpha:1,y:0,duration:.25})}}}});
+    cards.slice(0,-1).forEach((c,i)=>tl.to(c,{yPercent:-150,rotate:i%2?12:-12,ease:'power1.in',duration:1},i).to(cards[i+1],{rotate:0,x:0,scale:1,ease:'power1.out',duration:1},i).to(cards[i+1].children,{autoAlpha:1,duration:.3},i+.7));
   }
+  // AGENCY: panels rise in one after another, phones tilt upright
+  gsap.from('.panel',{y:90,autoAlpha:0,stagger:.12,ease:'power2.out',duration:1,scrollTrigger:{trigger:'.rail',start:'top 85%'}});
+  gsap.from('.panel .ph',{rotate:(i)=>i%2?6:-6,ease:'none',scrollTrigger:{trigger:'.rail',start:'top 90%',end:'bottom 40%',scrub:1}});
   const mm=gsap.matchMedia();
   mm.add('(min-width:821px)',()=>{
     // vertical titles light up character by character while the chapter scrolls under them
