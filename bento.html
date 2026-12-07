@@ -46,7 +46,7 @@ a{color:inherit}
 :root[data-theme="dark"] .panel{backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(91,155,255,.12),0 1.5cqw 4cqw rgba(0,0,0,.5)}
 :root[data-theme="dark"] .chart .ln{filter:drop-shadow(0 0 6px #246BFF)}
 :root[data-theme="dark"] .cell.blue{background:radial-gradient(120% 120% at 40% 30%,#5B9BFF 0%,#246BFF 45%,#0B36D6 100%);box-shadow:none}
-:root[data-theme="dark"] .big sup,:root[data-theme="dark"] .spin text{fill:var(--fg)}
+:root[data-theme="dark"] .big sup
 :root[data-theme="dark"] .big{text-shadow:0 0 24px rgba(36,107,255,.55)}
 .cell.blue{background:var(--accent);color:#fff}.cell.blue:hover{background:#1A5CF0}.cell.blue .lbl{color:rgba(255,255,255,.7)}
 .cell.blue .contact-big .arr{background:#fff;color:var(--accent)}
@@ -95,10 +95,10 @@ a{color:inherit}
 .tbl small{color:var(--ghost);font-size:.8cqw}
 .tbl td:last-child{color:var(--sub);font-family:var(--font-d);font-size:.8cqw;text-align:right}
 
-/* D: spinning text */
-.spin{width:100%;aspect-ratio:1;animation:rot 18s linear infinite}
-.spin text{font-family:var(--font-d);font-size:10.5px;fill:var(--fg)}
-@keyframes rot{to{transform:rotate(360deg)}}
+/* D: logo */
+.glogo{width:100%;display:block;transition:transform .35s}
+:root[data-theme="dark"] .glogo{filter:invert(1) drop-shadow(0 0 6px #246BFF) drop-shadow(0 0 18px rgba(36,107,255,.8))}
+.cell:hover .glogo{transform:translateY(-3px)}
 
 /* E: toggle */
 .tg{width:3.2cqw;height:5.6cqw;border-radius:2cqw;border:none;background:var(--card);box-shadow:inset 0 0 0 1px var(--card-line);position:relative;cursor:pointer}
@@ -132,7 +132,7 @@ a{color:inherit}
   .tbl{font-size:13px}.tbl th{font-size:10px}.tbl small,.tbl td:last-child{font-size:10px}.ic{width:30px;height:30px;font-size:9px;border-radius:8px}.tbl td{padding:9px 0}.tbl td:first-child{gap:10px}
   .cell[data-k="globe"]{min-height:330px}
   .globe{width:260px;right:-40px;bottom:-70px}
-  .cell[data-k="spin"],.cell[data-k="toggle"]{display:none}
+  .cell[data-k="logo"],.cell[data-k="toggle"]{display:none}
   .contact-big{font-size:24px}.contact-big .arr{width:38px;height:38px;font-size:16px}
   .top nav{display:none}
   .mtg{display:block!important}
@@ -221,11 +221,9 @@ a{color:inherit}
     </div>
   </div>
 
-  <!-- D: spinning text -->
-  <div class="cell" data-k="spin" data-poly="0,580 170,560 260,760 150,880 0,870">
-    <div class="cc" style="--x:2.2;--y:63;--w:13">
-      <svg class="spin" viewBox="0 0 120 120"><defs><path id="c" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#c" textLength="280" lengthAdjust="spacing">GOOD VIBES ONLY ✦ GOOD VIBES ONLY ✦ </textPath></text></svg>
-    </div>
+  <!-- D: logo -->
+  <div class="cell" data-k="logo" data-poly="0,580 170,560 260,760 150,880 0,870">
+    <div class="cc" style="--x:3;--y:66;--w:14"><img class="glogo" src="bento-logo.png" alt="GOOD VIBES AGENCY"></div>
   </div>
 
   <!-- E: toggle -->
