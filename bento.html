@@ -7,19 +7,20 @@
 <title>GOOD VIBES AGENCY — Bento Prototype</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
 <style>
+/* Geometry, sizes and positions are taken 1:1 from the reference (1206 x 1182 px).
+   Every px value below is reference-px; 1 ref-px = 100cqw / 1206.                  */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --gap:#F3F3F2;--cell:#E2E2E1;--fg:#1C1C1C;--sub:#4E4E4E;--ghost:#8E8E8E;--logo:#7A7A7A;
-  --card:#E9E9E8;--card2:#EEEEED;--line:#C9C9C7;--row:#D6D6D4;--accent:#246BFF;
-  --edge:rgba(255,255,255,.45);--sh:rgba(0,0,0,.06);
+  --gap:#EEEEEE;--cell:#DADADA;--fg:#1E1E1E;--sub:#333333;--mute:#8A8A8A;--logo:#7E7E7E;
+  --bd:#6E6E6E;--bd2:#9A9A9A;--hi:rgba(255,255,255,.35);--in:rgba(0,0,0,.10);--accent:#246BFF;
   --font:'Geist','Noto Sans JP',sans-serif;
+  --u:calc(100cqw / 1206);
 }
 :root[data-theme="dark"]{
-  --gap:#000;--cell:#151515;--fg:#EDEDED;--sub:#A8A8A8;--ghost:#6E6E6E;--logo:#8A8A8A;
-  --card:#1B1B1B;--card2:#1F1F1F;--line:#333;--row:#2A2A2A;
-  --edge:rgba(255,255,255,.07);--sh:rgba(0,0,0,.4);
+  --gap:#000;--cell:#1A1A1A;--fg:#EDEDED;--sub:#C9C9C9;--mute:#7A7A7A;--logo:#8C8C8C;
+  --bd:#5A5A5A;--bd2:#444;--hi:rgba(255,255,255,.04);--in:rgba(0,0,0,.35);
 }
 html,body{background:var(--gap);color:var(--fg);transition:background .5s,color .5s}
 body{font-family:var(--font);-webkit-font-smoothing:antialiased;min-height:100vh}
@@ -28,115 +29,116 @@ a{color:inherit;text-decoration:none}
 .top{display:flex;align-items:center;gap:24px;padding:18px clamp(16px,3vw,40px)}
 .top img{height:16px;display:block}
 :root[data-theme="dark"] .top img{filter:invert(1)}
-.top nav{display:flex;gap:28px;margin-left:auto;font-size:12px;color:var(--sub)}
+.top nav{display:flex;gap:28px;margin-left:auto;font-size:13px;color:var(--sub)}
 .top nav a:hover{color:var(--fg)}
-.mtg{width:40px;height:24px;border-radius:12px;border:none;background:var(--cell);box-shadow:inset 0 0 0 1px var(--line);position:relative;cursor:pointer}
+.mtg{width:40px;height:24px;border-radius:12px;border:none;background:var(--cell);position:relative;cursor:pointer}
 .mtg::before{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .3s}
 :root[data-theme="dark"] .mtg::before{transform:translateX(16px)}
 
 /* ===== BENTO ===== */
 .wrap{padding:0 clamp(16px,3vw,40px) 40px}
-.bento{position:relative;width:100%;max-width:1400px;margin:0 auto;aspect-ratio:1200/1000;container-type:inline-size}
+.bento{position:relative;width:100%;max-width:1400px;margin:0 auto;aspect-ratio:1206/1182;container-type:inline-size}
 .cell{position:absolute;inset:0;background:var(--cell);transition:background .5s}
+/* content fades into the cell colour where it meets the cell edge */
 .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.fx .edge{fill:none;stroke:var(--edge);stroke-width:4cqw;filter:blur(1.8cqw)}
+.fx .fade{fill:none;stroke:var(--cell);stroke-width:calc(var(--u)*46);filter:blur(calc(var(--u)*10));transition:stroke .5s}
 .fx .gl,.fx .co{fill:none;stroke:var(--accent);opacity:0;transition:opacity .4s}
 .fx .gl{stroke-width:4;filter:blur(3px)}
-.fx .co{stroke-width:1}
-.cell:hover .fx .co{opacity:.85}
+.fx .co{stroke-width:1.2}
+.cell:hover .fx .co{opacity:.9}
 .cell:hover .fx .gl{opacity:.35}
-.cc{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%)}
+.cc{position:absolute;left:calc(var(--x)*100%/1206);top:calc(var(--y)*100%/1182)}
+.card .cc{left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u))}
 
-/* type — small & quiet like the reference */
-.t{font-size:1.32cqw;font-weight:500;line-height:1.35;letter-spacing:-.005em}
-.s{font-size:1.14cqw;font-weight:400;line-height:1.6;color:var(--sub);margin-top:.5cqw}
-.lab{font-size:1.05cqw;font-weight:500;color:var(--fg)}
+/* type: reference uses 18px title / 18px body */
+.t{font-size:calc(var(--u)*18);font-weight:500;line-height:calc(var(--u)*22);color:var(--fg)}
+.s{font-size:calc(var(--u)*18);font-weight:400;line-height:calc(var(--u)*26);color:var(--sub);margin-top:calc(var(--u)*13)}
+.t a:hover{color:var(--accent)}
 
-/* UI card */
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:1.2cqw;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 .8cqw 2cqw var(--sh);overflow:hidden}
-:root[data-theme="dark"] .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 .8cqw 2cqw var(--sh)}
-.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 98%);mask-image:linear-gradient(90deg,#000 62%,transparent 98%)}
-.fade-b{-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
+/* reference card: dark hairline border + soft inner shading */
+.card{position:absolute;border:calc(var(--u)*1.6) solid var(--bd);border-radius:calc(var(--u)*16);
+  background:linear-gradient(180deg,var(--hi),transparent 40%);box-shadow:inset 0 0 calc(var(--u)*22) var(--in);overflow:hidden}
+.box{border:calc(var(--u)*1.4) solid var(--bd);border-radius:calc(var(--u)*10);box-shadow:inset 0 0 calc(var(--u)*10) var(--in)}
 
-/* A numbers as wordmarks */
-.marks{display:flex;flex-direction:column;gap:4.6cqw;margin-top:5.2cqw}
-.mark{font-size:2.3cqw;font-weight:600;letter-spacing:-.03em;color:var(--logo);line-height:1}
-.mark small{display:block;font-size:.85cqw;font-weight:400;letter-spacing:0;color:var(--ghost);margin-top:.5cqw}
+/* A — wordmark column */
+.mk{font-size:calc(var(--u)*40);font-weight:600;letter-spacing:-.035em;color:var(--logo);line-height:1}
+.mk small{display:block;font-size:calc(var(--u)*13);font-weight:400;letter-spacing:0;color:var(--mute);margin-top:calc(var(--u)*8)}
 
-/* B chart card */
-.chart-card{padding:1.5cqw 1.8cqw 0}
-.num{font-size:2cqw;font-weight:500;letter-spacing:-.02em;margin-top:.3cqw}
-.chart{display:block;width:100%;height:10cqw;margin-top:.6cqw;overflow:visible}
-.chart .ar{fill:url(#ga)}
-.chart .ln{fill:none;stroke:var(--sub);stroke-width:1.6;transition:stroke .4s}
+/* B — chart card */
+.lab{font-size:calc(var(--u)*16);font-weight:500;color:var(--fg)}
+.num{font-size:calc(var(--u)*27);font-weight:500;letter-spacing:-.01em;margin-top:calc(var(--u)*10);color:var(--fg)}
+.chart{position:absolute;left:0;top:calc(var(--u)*95);width:100%;height:calc(var(--u)*240)}
+.chart .ln{fill:none;stroke:#5A5A5A;stroke-width:2.6;transition:stroke .4s}
+:root[data-theme="dark"] .chart .ln{stroke:#9A9A9A}
 .cell:hover .chart .ln{stroke:var(--accent)}
-.pillbg{fill:var(--card2);stroke:var(--line)}
-.pill{font-family:var(--font);font-size:11px;fill:var(--sub)}
+.pill rect{fill:none;stroke:#6E6E6E;stroke-width:1.4}
+.pill text{font-family:var(--font);font-size:15px;fill:#555}
+:root[data-theme="dark"] .pill text{fill:#AAA}
 
-/* F table */
-.tbl-card{padding:1.5cqw 1.8cqw 0}
-.tbl{width:100%;border-collapse:collapse;margin-top:1.1cqw}
-.tbl th{font-size:.95cqw;font-weight:400;color:var(--ghost);text-align:left;padding-bottom:.9cqw}
-.tbl td{padding:.75cqw 0;font-size:.98cqw;vertical-align:middle}
-.tbl td.nm{display:flex;align-items:center;gap:1cqw}
-.ico{width:2.7cqw;height:2.7cqw;border:1px solid var(--line);border-radius:.7cqw;display:grid;place-items:center;flex:none;transition:border-color .3s,color .3s}
-.ico svg{width:45%;height:45%;fill:none;stroke:currentColor;stroke-width:1.6}
-.tbl tr:hover .ico{border-color:var(--accent);color:var(--accent)}
-.nm small{display:block;font-size:.8cqw;color:var(--ghost);margin-top:.15cqw}
-.tbl td.c2,.tbl td.c3{color:var(--sub)}
+/* F — table */
+.th{position:absolute;font-size:calc(var(--u)*14);color:var(--sub)}
+.row{position:absolute;left:calc(var(--u)*13);width:calc(var(--u)*440);height:calc(var(--u)*46)}
+.row>*{position:absolute;top:50%;transform:translateY(-50%)}
+.ic{left:0;width:calc(var(--u)*46);height:calc(var(--u)*46);display:grid;place-items:center;color:#555}
+:root[data-theme="dark"] .ic{color:#AAA}
+.ic svg{width:44%;height:44%;fill:none;stroke:currentColor;stroke-width:1.6}
+.row:hover .ic{border-color:var(--accent);color:var(--accent)}
+.nm{left:calc(var(--u)*60);white-space:nowrap;font-size:calc(var(--u)*15);color:var(--sub)}
+.nm small{display:block;font-size:calc(var(--u)*11.5);color:var(--mute);margin-top:calc(var(--u)*3)}
+.c2,.c3{font-size:calc(var(--u)*14.5);color:var(--sub);white-space:nowrap}
 
-/* C AIMO */
-.inp{padding:1.1cqw 1.3cqw;font-size:1.05cqw;color:var(--sub);white-space:nowrap}
-.answer{margin-top:.9cqw;padding:1.3cqw;font-size:1.05cqw;line-height:1.7;color:var(--sub);height:10.5cqw}
-.keys{display:flex;gap:.4cqw;margin-top:.8cqw;align-items:center}
-.k{display:inline-grid;place-items:center;min-width:1.5cqw;height:1.5cqw;padding:0 .35cqw;border:1px solid var(--line);border-radius:.3cqw;font-size:.72cqw;color:var(--sub);background:var(--card2)}
-.alink{display:inline-block;margin-top:.9cqw;font-size:1cqw;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:.1cqw;transition:color .3s,border-color .3s}
-.alink:hover{color:var(--accent);border-color:var(--accent)}
+/* C — AIMO */
+.q{position:absolute;left:calc(var(--u)*12);top:calc(var(--u)*15);width:calc(var(--u)*470);height:calc(var(--u)*42);padding:0 calc(var(--u)*10);
+  display:flex;align-items:center;font-size:calc(var(--u)*15.5);color:var(--sub);white-space:nowrap;overflow:hidden}
+.a{position:absolute;left:calc(var(--u)*12);top:calc(var(--u)*72);width:calc(var(--u)*470);height:calc(var(--u)*230);padding:calc(var(--u)*9) calc(var(--u)*11);
+  font-size:calc(var(--u)*15.5);line-height:calc(var(--u)*22.6);color:var(--sub)}
+.keys{display:flex;gap:calc(var(--u)*4);margin-top:calc(var(--u)*10)}
+.k{height:calc(var(--u)*17);padding:0 calc(var(--u)*4);border:1px solid var(--bd2);border-radius:calc(var(--u)*3);font-size:calc(var(--u)*10);display:grid;place-items:center;color:var(--sub)}
 
-/* D logo */
-.glogo{width:100%;display:block;opacity:.85}
+/* D — logo */
+.glogo{width:calc(var(--u)*92);display:block;opacity:.8}
 :root[data-theme="dark"] .glogo{filter:invert(1)}
 
-/* E SNS */
-.sns{display:flex;gap:.8cqw}
-.sns a{width:3.2cqw;height:3.2cqw;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);color:var(--sub);
-  box-shadow:0 .3cqw .8cqw var(--sh);transition:color .3s,border-color .3s}
-.sns svg{width:42%;height:42%;fill:none;stroke:currentColor;stroke-width:1.7}
+/* E — SNS */
+.sns{display:flex;gap:calc(var(--u)*6)}
+.sns a{width:calc(var(--u)*31);height:calc(var(--u)*31);border-radius:50%;display:grid;place-items:center;color:#555;border:calc(var(--u)*1.4) solid var(--bd2);
+  background:linear-gradient(180deg,var(--hi),transparent);transition:color .3s,border-color .3s}
+:root[data-theme="dark"] .sns a{color:#AAA}
+.sns svg{width:44%;height:44%;fill:none;stroke:currentColor;stroke-width:1.8}
 .sns .f{fill:currentColor;stroke:none}
 .sns a:hover{color:var(--accent);border-color:var(--accent)}
 
-/* H contact keycaps */
-.caps{display:flex;gap:.8cqw}
-.cap{width:3.4cqw;height:3.4cqw;border:1px solid var(--line);border-radius:.7cqw;display:grid;place-items:center;font-size:1.2cqw;color:var(--sub);
-  background:linear-gradient(180deg,var(--card2),var(--card));box-shadow:inset 0 -2px 0 var(--row);transition:color .3s,border-color .3s}
-.cap svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:1.6}
+/* H — keycaps */
+.caps{display:flex;gap:calc(var(--u)*12);margin-left:calc(var(--u)*19)}
+.cap{width:calc(var(--u)*36);height:calc(var(--u)*36);border:calc(var(--u)*1.2) solid var(--bd2);border-radius:calc(var(--u)*4);display:grid;place-items:center;
+  font-size:calc(var(--u)*15);color:#555;transition:color .3s,border-color .3s}
+:root[data-theme="dark"] .cap{color:#AAA}
+.cap svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:1.7}
 .cell:hover .cap{color:var(--accent);border-color:var(--accent)}
-.capl{margin-top:1.4cqw;font-size:1.32cqw;font-weight:500}
 
-/* G globe */
-.globe{position:absolute;right:-3%;bottom:-24%;width:34%;aspect-ratio:1}
+/* G — globe */
+.globe{position:absolute;left:calc(var(--u)*800);top:calc(var(--u)*880);width:calc(var(--u)*410);height:calc(var(--u)*410)}
 .globe canvas{width:100%;height:100%;display:block}
 
-.note{max-width:1400px;margin:14px auto 0;font-size:11px;color:var(--ghost);line-height:1.7}
+.note{max-width:1400px;margin:14px auto 0;font-size:11px;color:var(--mute);line-height:1.7}
 
-/* ===== MOBILE ===== */
+/* ===== MOBILE: stacked cards ===== */
 @media (max-width:820px){
+  :root{--u:1.05px}
   .bento{aspect-ratio:auto;display:flex;flex-direction:column;gap:10px;container-type:normal}
-  .cell{position:relative;inset:auto;clip-path:none!important;border-radius:22px;padding:22px 20px;overflow:hidden;box-shadow:inset 0 0 30px var(--edge)}
-  .cc{position:static;width:auto}
-  .t,.s{font-size:15px}.lab{font-size:13px}
-  .marks{flex-direction:row;flex-wrap:wrap;gap:18px 28px;margin-top:18px}.mark{font-size:26px}.mark small{font-size:11px}
-  .card{border-radius:14px;margin-top:16px}
-  .chart-card,.tbl-card{padding:16px 16px 0}.num{font-size:24px}.chart{height:90px}
-  .tbl-card{height:auto!important}
-  .tbl th{font-size:11px}.tbl td{font-size:13px;padding:8px 0}.ico{width:32px;height:32px;border-radius:8px}.tbl td.nm{gap:10px}.nm small{font-size:10px}
-  .inp,.answer{font-size:13px;padding:12px}.answer{height:130px;margin-top:8px}.k{font-size:10px;height:18px;min-width:18px;padding:0 5px;border-radius:4px}.keys{gap:5px;margin-top:8px}
-  .alink{font-size:12px;margin-top:10px}
+  .cell{position:relative;inset:auto;clip-path:none!important;border-radius:24px;padding:24px 22px;overflow:hidden;min-height:0}
+  .cc,.card .cc{position:static}
+  .card .cc{padding:20px}
+  .cell[data-k="chart"]{height:420px}.cell[data-k="services"]{height:560px}.cell[data-k="aimo"]{height:480px}.cell[data-k="globe"]{height:360px}
+  .cell[data-k="chart"] .card{left:22px!important;top:130px!important;width:520px!important;height:300px!important}
+  .cell[data-k="services"] .card{left:22px!important;top:170px!important;width:520px!important;height:420px!important}
+  .cell[data-k="aimo"] .card{left:22px!important;top:150px!important;width:520px!important;height:340px!important}
+  .mks{display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:18px}
   .cell[data-k="logo"]{display:none}
-  .sns{gap:12px}.sns a{width:44px;height:44px}
-  .caps{gap:10px}.cap{width:44px;height:44px;border-radius:10px;font-size:16px}.capl{font-size:15px;margin-top:12px}
-  .cell[data-k="globe"]{min-height:330px}.globe{width:300px;right:-60px;bottom:-110px}
+  .cell[data-k="contact"] .t{margin-top:16px!important}
+  .caps{margin-left:0}
+  .globe{left:auto;right:-90px;top:auto;bottom:-140px;width:380px;height:380px}
+  .mobfade{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 28px 18px var(--cell);border-radius:24px}
   .top nav{display:none}.top .mtg{margin-left:auto}
 }
 </style>
@@ -151,105 +153,96 @@ a{color:inherit;text-decoration:none}
 <main class="wrap">
 <div class="bento" id="bento">
 
-  <!-- A: numbers (wordmark style) -->
-  <div class="cell" data-k="marks" data-poly="0,0 200,0 240,300 170,560 0,580">
-    <div class="cc" style="--x:3.4;--y:3.4;--w:14">
-      <div class="t">You are in<br>good vibes.</div>
-      <div class="marks">
-        <div class="mark">10,000+<small>Talent network</small></div>
-        <div class="mark">500+<small>Projects delivered</small></div>
-        <div class="mark">100+<small>Brand partners</small></div>
-      </div>
+  <!-- A: wordmark column -->
+  <div class="cell" data-k="marks" data-poly="0,0 258,0 296,368 165,712 0,655">
+    <div class="cc" style="--x:45;--y:40"><div class="t">You are in<br>good vibes.</div></div>
+    <div class="mks">
+      <div class="cc" style="--x:43;--y:172"><div class="mk">10,000+<small>Talent network</small></div></div>
+      <div class="cc" style="--x:43;--y:328"><div class="mk">500+<small>Projects delivered</small></div></div>
+      <div class="cc" style="--x:43;--y:494"><div class="mk">100+<small>Brand partners</small></div></div>
     </div>
   </div>
 
-  <!-- B: creator marketing -->
-  <div class="cell" data-k="chart" data-poly="200,0 860,0 540,390 240,300">
-    <div class="cc" style="--x:24.5;--y:3.4;--w:40">
+  <!-- B: chart -->
+  <div class="cell" data-k="chart" data-poly="258,0 1110,0 628,488 296,368">
+    <div class="cc" style="--x:356;--y:40">
       <div class="t">Creator Marketing</div>
-      <div class="s">キャスティングから施策設計・レポートまで一気通貫</div>
+      <div class="s">キャスティングから施策設計、レポートまで一気通貫</div>
     </div>
-    <div class="cc" style="--x:23.2;--y:11.5;--w:42">
-      <div class="card chart-card">
-        <div class="lab">Projects</div>
-        <div class="num">500+</div>
-        <svg class="chart" viewBox="0 0 500 120" preserveAspectRatio="none">
-          <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A8A8A" stop-opacity=".45"/><stop offset="1" stop-color="#8A8A8A" stop-opacity="0"/></linearGradient></defs>
-          <path class="ar" d="M0,95 C45,85 75,25 125,25 C175,25 200,85 245,85 C285,85 290,58 310,58 C335,58 345,112 385,112 C420,112 440,45 500,40 L500,140 L0,140Z"/>
-          <path class="ln" d="M0,95 C45,85 75,25 125,25 C175,25 200,85 245,85 C285,85 290,58 310,58 C335,58 345,112 385,112 C420,112 440,45 500,40"/>
-          <rect class="pillbg" x="288" y="34" width="44" height="19" rx="9.5"/><text class="pill" x="310" y="47.5" text-anchor="middle">UGC</text>
-        </svg>
-      </div>
+    <div class="card" style="left:calc(var(--u)*337);top:calc(var(--u)*130);width:calc(var(--u)*660);height:calc(var(--u)*360)">
+      <div class="cc" style="--x:22;--y:22"><div class="lab">Projects</div><div class="num">500+</div></div>
+      <svg class="chart" viewBox="0 0 660 240" preserveAspectRatio="none">
+        <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A7A7A" stop-opacity=".42"/><stop offset=".55" stop-color="#7A7A7A" stop-opacity=".12"/><stop offset="1" stop-color="#7A7A7A" stop-opacity="0"/></linearGradient></defs>
+        <path fill="url(#ga)" d="M0,73 C40,60 80,10 118,10 C160,10 190,78 250,83 C290,86 300,60 318,60 C335,60 350,112 390,112 C430,112 455,28 510,20 L660,20 L660,240 L0,240Z"/>
+        <path class="ln" d="M0,73 C40,60 80,10 118,10 C160,10 190,78 250,83 C290,86 300,60 318,60 C335,60 350,112 390,112 C430,112 455,28 510,20 L660,20"/>
+        <g class="pill"><rect x="292" y="18" width="50" height="28" rx="14"/><text x="317" y="37" text-anchor="middle">UGC</text></g>
+      </svg>
     </div>
   </div>
 
   <!-- F: services table -->
-  <div class="cell" data-k="services" data-poly="860,0 1200,0 1200,690 660,700 540,390">
-    <div class="cc" style="--x:76;--y:21;--w:20">
+  <div class="cell" data-k="services" data-poly="1110,0 1206,0 1206,838 790,822 628,488">
+    <div class="cc" style="--x:922;--y:266">
       <div class="t">One team,<br>end to end.</div>
       <div class="s">企画から運用、レポートまで<br>まとめて任せられる。</div>
     </div>
-    <div class="cc" style="--x:63.5;--y:38;--w:40">
-      <div class="card tbl-card fade-b" style="height:27cqw">
-        <div class="lab">Services</div>
-        <table class="tbl">
-          <tr><th>Name</th><th>Focus</th><th>No.</th></tr>
-          <tr><td class="nm"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></span><span>Creator Marketing<small>Campaigns that move culture.</small></span></td><td class="c2">PR / UGC</td><td class="c3">01</td></tr>
-          <tr><td class="nm"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></span><span>Talent Management<small>We build iconic careers.</small></span></td><td class="c2">Talent</td><td class="c3">02</td></tr>
-          <tr><td class="nm"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span>Casting<small>The right face, always.</small></span></td><td class="c2">Casting</td><td class="c3">03</td></tr>
-          <tr><td class="nm"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span>Brand Strategy<small>Culture by design.</small></span></td><td class="c2">SNS</td><td class="c3">04</td></tr>
-          <tr><td class="nm"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H9l-5 4z"/></svg></span><span>AIMO<small>Be the answer AI gives.</small></span></td><td class="c2">AI</td><td class="c3">05</td></tr>
-        </table>
-      </div>
+    <div class="card" style="left:calc(var(--u)*763);top:calc(var(--u)*418);width:calc(var(--u)*470);height:calc(var(--u)*430)">
+      <div class="cc" style="--x:16;--y:16"><div class="lab">Services</div></div>
+      <div class="th" style="left:calc(var(--u)*17);top:calc(var(--u)*55)">Name</div>
+      <div class="th" style="left:calc(var(--u)*230);top:calc(var(--u)*55)">Focus</div>
+      <div class="th" style="left:calc(var(--u)*361);top:calc(var(--u)*55)">No.</div>
+      <div class="row" style="top:calc(var(--u)*90)"><span class="ic box"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></span><span class="nm">Creator Marketing<small>Move culture.</small></span><span class="c2" style="left:calc(var(--u)*217)">PR / UGC</span><span class="c3" style="left:calc(var(--u)*348)">01</span></div>
+      <div class="row" style="top:calc(var(--u)*159)"><span class="ic box"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></span><span class="nm">Talent Management<small>Iconic careers.</small></span><span class="c2" style="left:calc(var(--u)*217)">Talent</span><span class="c3" style="left:calc(var(--u)*348)">02</span></div>
+      <div class="row" style="top:calc(var(--u)*228)"><span class="ic box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span class="nm">Casting<small>The right face.</small></span><span class="c2" style="left:calc(var(--u)*217)">Casting</span><span class="c3" style="left:calc(var(--u)*348)">03</span></div>
+      <div class="row" style="top:calc(var(--u)*297)"><span class="ic box"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span class="nm">Brand Strategy<small>Culture by design.</small></span><span class="c2" style="left:calc(var(--u)*217)">SNS</span><span class="c3" style="left:calc(var(--u)*348)">04</span></div>
+      <div class="row" style="top:calc(var(--u)*366)"><span class="ic box"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H9l-5 4z"/></svg></span><span class="nm">AIMO<small>Be the answer AI gives.</small></span><span class="c2" style="left:calc(var(--u)*217)">AI</span><span class="c3" style="left:calc(var(--u)*348)">05</span></div>
     </div>
   </div>
 
   <!-- C: AIMO -->
-  <div class="cell" data-k="aimo" data-poly="240,300 540,390 660,700 400,820 260,760 170,560">
-    <div class="cc" style="--x:27.5;--y:42;--w:23">
-      <div class="t">AIMO</div>
-      <div class="s">AIに、御社はどう紹介されている？<br>主要5AIの回答を、無料で診断。</div>
-      <a class="alink" href="https://ai-aimo.com/" target="_blank" rel="noopener">ai-aimo.com →</a>
+  <div class="cell" data-k="aimo" data-poly="296,368 628,488 790,822 470,995 222,935 165,712">
+    <div class="cc" style="--x:334;--y:527">
+      <div class="t"><a href="https://ai-aimo.com/" target="_blank" rel="noopener">AIMO ↗</a></div>
+      <div class="s">AIに、御社はどう紹介されている？<br>主要5AIの回答を無料で診断。</div>
     </div>
-    <div class="cc" style="--x:21.3;--y:59;--w:34">
-      <div class="card inp fade-r">GOOD VIBES AGENCYって、どんな会社？ 強みと実績も教えて</div>
-      <div class="card answer fade-r">
-        <span id="typed"></span>
+    <div class="card" style="left:calc(var(--u)*257);top:calc(var(--u)*667);width:calc(var(--u)*560);height:calc(var(--u)*330)">
+      <div class="q box">GOOD VIBES AGENCYって、どんな会社？ 強みや実績も教えて</div>
+      <div class="a box"><span id="typed"></span>
         <div class="keys"><span class="k">ChatGPT</span><span class="k">Gemini</span><span class="k">Claude</span><span class="k">AI Mode</span><span class="k">AIO</span></div>
       </div>
     </div>
   </div>
 
   <!-- D: logo -->
-  <div class="cell" data-k="logo" data-poly="0,580 170,560 260,760 150,880 0,870">
-    <div class="cc" style="--x:6.2;--y:69.5;--w:7.5"><img class="glogo" src="bento-logo.png" alt="GOOD VIBES AGENCY"></div>
+  <div class="cell" data-k="logo" data-poly="0,655 165,712 222,935 120,1062 0,1075">
+    <div class="cc" style="--x:52;--y:862"><img class="glogo" src="bento-logo.png" alt="GOOD VIBES AGENCY"></div>
   </div>
 
   <!-- E: SNS -->
-  <div class="cell" data-k="sns" data-poly="0,870 150,880 170,1000 0,1000">
-    <div class="cc sns" style="--x:2.6;--y:92;--w:10">
+  <div class="cell" data-k="sns" data-poly="0,1075 120,1062 122,1182 0,1182">
+    <div class="cc sns" style="--x:18;--y:1108">
       <a href="#" aria-label="Instagram（URL未設定）" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="f" cx="17.3" cy="6.7" r="1"/></svg></a>
       <a href="#" aria-label="X（URL未設定）" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path class="f" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
     </div>
   </div>
 
-  <!-- H: contact -->
-  <a class="cell" data-k="contact" href="./#contact" data-poly="150,880 260,760 400,820 460,1000 170,1000">
-    <div class="cc" style="--x:19.5;--y:86;--w:16">
+  <!-- H: contact (keycaps) -->
+  <a class="cell" data-k="contact" href="./#contact" data-poly="120,1062 222,935 470,995 525,1182 122,1182">
+    <div class="cc" style="--x:224;--y:1052">
       <div class="caps">
         <span class="cap"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span>
         <span class="cap">⌘</span>
         <span class="cap"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
-      <div class="capl">Contact us</div>
+      <div class="t" style="margin-top:calc(var(--u)*30)">Contact us</div>
     </div>
   </a>
 
   <!-- G: globe -->
-  <div class="cell" data-k="globe" data-poly="660,700 1200,690 1200,1000 460,1000 400,820">
-    <div class="cc" style="--x:44;--y:82;--w:26">
+  <div class="cell" data-k="globe" data-poly="790,822 1206,838 1206,1182 525,1182 470,995">
+    <div class="cc" style="--x:546;--y:1017">
       <div class="t">From Tokyo, to the world.</div>
-      <div class="s">10,000人超のタレントネットワークで、<br>ブランドと才能をつなぐ。</div>
+      <div class="s">ブランドと才能を、<br>東京から世界へ。</div>
     </div>
     <div class="globe"><canvas id="globe"></canvas></div>
   </div>
@@ -263,8 +256,7 @@ const bento=document.getElementById('bento'),cells=[...bento.querySelectorAll('.
 function inset(pts,d){
   const n=pts.length,L=[];
   for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy);dx/=l;dy/=l;
-    const nx=-dy,ny=dx; // inward normal for clockwise (screen coords)
-    L.push([[a[0]+nx*d,a[1]+ny*d],[dx,dy]]);}
+    L.push([[a[0]-dy*d,a[1]+dx*d],[dx,dy]]);}
   const out=[];
   for(let i=0;i<n;i++){const [p,r]=L[(i+n-1)%n],[q,s]=L[i];const den=r[0]*s[1]-r[1]*s[0];
     const t=((q[0]-p[0])*s[1]-(q[1]-p[1])*s[0])/den;out.push([p[0]+r[0]*t,p[1]+r[1]*t]);}
@@ -279,30 +271,30 @@ function rounded(pts,R){
   return d+'Z';
 }
 function layout(){
-  if(innerWidth<=820){cells.forEach(c=>{c.style.clipPath='';c.querySelector(':scope>.fx')?.remove()});return;}
-  const W=bento.clientWidth,H=bento.clientHeight,sx=W/1200,sy=H/1000,gap=Math.max(8,W*.011),R=W*.03;
+  const mob=innerWidth<=820;
   cells.forEach(c=>{
+    let sv=c.querySelector(':scope>.fx'),mf=c.querySelector(':scope>.mobfade');
+    if(mob){c.style.clipPath='';sv?.remove();if(!mf){mf=document.createElement('div');mf.className='mobfade';c.append(mf);}return;}
+    mf?.remove();
+    const W=bento.clientWidth,H=bento.clientHeight,sx=W/1206,sy=H/1182,gap=24*sx,R=30*sx;
     const pts=c.dataset.poly.split(' ').map(s=>{const [x,y]=s.split(',').map(Number);return [x*sx,y*sy]});
-    // expand outer edges so they don't get a gap at container border
     const pad=gap/2,ex=pts.map(([x,y])=>[x<=0.5?-pad:x>=W-.5?W+pad:x,y<=0.5?-pad:y>=H-.5?H+pad:y]);
-    c.style.clipPath=`path('${rounded(inset(ex,gap/2),R)}')`;
-    let sv=c.querySelector(':scope>.fx');
-    if(!sv){sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','fx');sv.innerHTML='<path class="edge"/><path class="gl"/><path class="co"/>';c.prepend(sv);}
-    const dEdge=rounded(inset(ex,gap/2),R),dLine=rounded(inset(ex,gap/2+1.5),R*.97);
-    sv.querySelector('.edge').setAttribute('d',dEdge);sv.querySelector('.gl').setAttribute('d',dLine);sv.querySelector('.co').setAttribute('d',dLine);
+    const d=rounded(inset(ex,gap/2),R);
+    c.style.clipPath=`path('${d}')`;
+    if(!sv){sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','fx');sv.innerHTML='<path class="fade"/><path class="gl"/><path class="co"/>';c.append(sv);}
+    const dl=rounded(inset(ex,gap/2+1.5),R*.96);
+    sv.querySelector('.fade').setAttribute('d',d);sv.querySelector('.gl').setAttribute('d',dl);sv.querySelector('.co').setAttribute('d',dl);
   });
 }
 addEventListener('resize',layout);layout();
-
 
 document.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{
   const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';
 }));
 
-/* AIMO answer typing */
-const msg='GOOD VIBES AGENCYは東京を拠点にするエージェンシーです。インフルエンサーマーケティング、タレントマネジメント、キャスティングを中心に、ブランドと才能をつないでいます。';
+const msg='GOOD VIBES AGENCYは東京を拠点にするエージェンシーです。インフルエンサーマーケティング、タレントマネジメント、キャスティングを中心に、ブランドと才能をつないでいます。SNS運用やAI検索への最適化まで、一気通貫で支援します。';
 const el=document.getElementById('typed');let k=0;
-(function type(){el.textContent=msg.slice(0,k);k++;if(k<=msg.length)setTimeout(type,40);else setTimeout(()=>{k=0;type()},4500)})();
+(function type(){el.textContent=msg.slice(0,k);k++;if(k<=msg.length)setTimeout(type,35);else setTimeout(()=>{k=0;type()},5000)})();
 </script>
 
 <!-- dotted globe (land: Natural Earth via world-atlas) -->
@@ -318,27 +310,31 @@ const el=document.getElementById('typed');let k=0;
     const land=topojson.feature(topo,topo.objects.land);
     const mw=720,mh=360,m=document.createElement('canvas');m.width=mw;m.height=mh;const mc=m.getContext('2d');
     mc.beginPath();d3.geoPath(d3.geoEquirectangular().fitSize([mw,mh],{type:'Sphere'}),mc)(land);mc.fill();
-    const data=mc.getImageData(0,0,mw,mh).data,N=26000;
-    for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,lat=Math.asin(y),lon=((i*2.399963)%(2*Math.PI))-Math.PI;
-      const px=Math.min(mw-1,Math.floor((lon+Math.PI)/(2*Math.PI)*mw)),py=Math.min(mh-1,Math.floor((Math.PI/2-lat)/Math.PI*mh));
-      if(data[(py*mw+px)*4+3]>0)pts.push([Math.cos(lat)*Math.cos(lon),Math.sin(lat),-Math.cos(lat)*Math.sin(lon)]);}
+    const data=mc.getImageData(0,0,mw,mh).data;
+    for(let la=-88;la<=88;la+=1.6){const lat=la*Math.PI/180,step=1.6/Math.max(.15,Math.cos(lat));
+      for(let lo=-180;lo<180;lo+=step){const lon=lo*Math.PI/180;
+        const px=Math.min(mw-1,Math.floor((lo+180)/360*mw)),py=Math.min(mh-1,Math.floor((90-la)/180*mh));
+        if(data[(py*mw+px)*4+3]>0)pts.push([Math.cos(lat)*Math.cos(lon),Math.sin(lat),-Math.cos(lat)*Math.sin(lon)]);}}
   }catch(e){console.warn('globe land data unavailable',e)}
   let S=0;function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;S=Math.round(r.width*d);cv.width=cv.height=S;}
   addEventListener('resize',size);size();
   const dark=()=>document.documentElement.dataset.theme==='dark';
-  let rot=1.2;
+  let rot=1.35;
   function draw(){
-    const c=S/2,R=S*.49;ctx.clearRect(0,0,S,S);
-    const g=ctx.createRadialGradient(c-R*.45,c-R*.5,R*.05,c,c,R);
-    if(dark()){g.addColorStop(0,'#3a3a3a');g.addColorStop(.55,'#111');g.addColorStop(1,'#050505');}
-    else{g.addColorStop(0,'#a4a4a4');g.addColorStop(.5,'#3c3c3c');g.addColorStop(1,'#0e0e0e');}
+    const c=S/2,R=S*.48;ctx.clearRect(0,0,S,S);
+    let g=ctx.createRadialGradient(c+R*.1,c-R*.25,R*.05,c,c,R);
+    g.addColorStop(0,'#141414');g.addColorStop(.45,'#3a3a3a');g.addColorStop(.8,dark()?'#2c2c2c':'#9c9c9c');g.addColorStop(1,dark()?'#3a3a3a':'#cfcfcf');
     ctx.fillStyle=g;ctx.beginPath();ctx.arc(c,c,R,0,7);ctx.fill();
-    const ca=Math.cos(rot),sa=Math.sin(rot),tl=-.35,ct=Math.cos(tl),st=Math.sin(tl);
+    g=ctx.createLinearGradient(c-R*.9,c+R*.9,c+R*.1,c-R*.1);
+    g.addColorStop(0,dark()?'rgba(90,90,90,.9)':'rgba(236,236,236,1)');g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(c,c,R,0,7);ctx.fill();
+    const ca=Math.cos(rot),sa=Math.sin(rot),tl=-.42,ct=Math.cos(tl),st=Math.sin(tl);
     ctx.fillStyle='#fff';
     for(const p of pts){const x=p[0]*ca-p[2]*sa,z=p[0]*sa+p[2]*ca,y=p[1];const y2=y*ct-z*st,z2=y*st+z*ct;
-      if(z2<=0)continue;ctx.globalAlpha=Math.min(1,z2*1.2)*.9;
-      ctx.beginPath();ctx.arc(c+x*R,c-y2*R,S*.0024,0,7);ctx.fill();}
-    ctx.globalAlpha=1;rot+=.0015;requestAnimationFrame(draw);
+      if(z2<=0)continue;const lit=Math.max(0,Math.min(1,(x-y2)*.6+.55));
+      ctx.globalAlpha=Math.min(1,z2*1.3)*(.85-lit*.8);
+      ctx.beginPath();ctx.arc(c+x*R,c-y2*R,S*.0028,0,7);ctx.fill();}
+    ctx.globalAlpha=1;rot+=.0012;requestAnimationFrame(draw);
   }
   draw();
 })();
