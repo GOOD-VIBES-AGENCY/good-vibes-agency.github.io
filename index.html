@@ -28,7 +28,7 @@
   gtag('config', 'G-ZD1SD3H9H7');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -190,14 +190,20 @@ section{position:relative;overflow-x:clip}
 
 /* ===== CONTACT ===== */
 .contact{background:var(--navy);color:#fff;padding:22vh var(--pad) 140px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:30px}
-.contact .cta{align-self:center;background:none;color:#fff;border:1.5px solid #fff;padding:16px 44px;font-size:14px;letter-spacing:.2em}.contact .cta:hover{background:#fff;color:var(--navy)}
-.foot{margin-top:14vh;display:flex;flex-direction:column;align-items:center;gap:26px}
+.contact .cta{align-self:center;background:none;color:#fff;border:1px solid #fff;padding:16px 48px;font-size:14px;font-weight:300;letter-spacing:.24em}.contact .cta:hover{background:#fff;color:var(--navy)}
+.foot{margin-top:16vh;display:flex;flex-direction:column;align-items:center;gap:40px}
 .flogo{width:clamp(88px,7vw,110px);height:auto;filter:brightness(0) invert(1)}
-.flinks{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10px 28px;font-weight:600;font-size:13px;letter-spacing:.06em}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px 36px;font-weight:300;font-size:13px;letter-spacing:.08em}
 .flinks summary{list-style:none;cursor:pointer}.flinks summary::-webkit-details-marker{display:none}
 .co{position:relative}
 .co dl{color:var(--navy);position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);width:max-content;max-width:86vw;background:#fff;border-radius:18px;padding:16px 20px;text-align:left;font-size:13px;font-weight:500;line-height:1.8;display:grid;grid-template-columns:auto auto;gap:2px 16px;box-shadow:0 10px 30px rgba(11,30,91,.15)}
 .co dt{font-weight:700}
+@media(min-width:821px){
+  .contact{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-items:center;justify-items:center;min-height:100vh;padding:16vh var(--pad) 14vh;gap:0 4vw}
+  .contact .vt{grid-column:1;grid-row:1/3}
+  .contact .cta{grid-column:2;grid-row:1;align-self:end}
+  .foot{grid-column:2;grid-row:2;align-self:start;margin-top:12vh}
+}
 .ig{display:block;width:24px;height:24px;color:#fff}.ig svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8}
 .btn{align-self:flex-start;display:inline-flex;align-items:center;gap:14px;background:var(--navy);color:#fff;border-radius:99px;padding:20px 30px;font-weight:700;font-size:clamp(14px,1.2vw,17px);letter-spacing:.04em;transition:background .3s}
 .btn:hover{background:var(--blue)}
@@ -221,6 +227,7 @@ section{position:relative;overflow-x:clip}
   .vision .stick{padding:8px 0 16px}
   .contact{padding:110px var(--pad) 130px}
   .contact .vt{font-size:28px}
+  .foot{gap:36px}.flinks{gap:12px 30px}
   .sigband{padding:0 0 120px}
   .sig{font-size:64px}
   .acc details{padding:0 20px}
