@@ -171,8 +171,10 @@ section{position:relative;overflow-x:clip}
 .chat mark{background:linear-gradient(transparent 55%,#FFC93C 55%);color:inherit;font-weight:800}
 .ait{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 .aic{font-size:clamp(24px,2.4vw,34px);line-height:1.5;font-weight:800;letter-spacing:.02em}
-.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.chips li{border:1.5px solid var(--blue);color:var(--blue);border-radius:99px;padding:7px 14px;font-size:12px;font-weight:700}
+.steps{list-style:none;counter-reset:st;width:100%;border-top:1.5px solid rgba(11,30,91,.15)}
+.steps li{counter-increment:st;display:grid;grid-template-columns:44px 150px 1fr;align-items:baseline;gap:6px 12px;padding:14px 0;border-bottom:1.5px solid rgba(11,30,91,.15)}
+.steps li::before{content:counter(st,decimal-leading-zero);font-weight:800;font-style:italic;font-size:20px;color:var(--blue)}
+.steps b{font-size:15px}.steps span{font-size:13px;line-height:1.8}
 
 /* ===== CONTACT ===== */
 .contact{background:var(--sun);min-height:120vh}
@@ -221,6 +223,8 @@ section{position:relative;overflow-x:clip}
   .aiv{min-height:320px}
   .moni{width:200px}
   .chat{font-size:12px;max-width:200px}
+  .steps li{grid-template-columns:40px 1fr}
+  .steps span{grid-column:2}
   .pills{left:12px;right:12px;gap:6px;justify-content:space-between}
   .pills a{padding:9px 0;flex:1;text-align:center;font-size:10px;letter-spacing:.08em}
 }
@@ -407,8 +411,13 @@ section{position:relative;overflow-x:clip}
     <img class="aimologo rv" src="aimo-logo.webp" alt="AIMO">
     <p class="sub rv">AI検索対策（AIO・LLMO）</p>
     <h3 class="aic rv">AIに聞かれたとき、<br>選ばれるブランドへ。</h3>
-    <p class="desc rv">検索ではなく、AIに聞いて買う時代。AIの回答の中で自社がどう語られているかを測り、選ばれるための情報を整えます。</p>
-    <ul class="chips rv"><li>主要5つのAIを毎週計測</li><li>競合との比較</li><li>改善施策の実行</li></ul>
+    <p class="desc rv">AIの答えは、聞くたびに変わります。AIMOは同じ質問を何度も聞いて、自社が勧められる割合と説明の正しさを測り、AIが参照する情報そのものを整えていきます。</p>
+    <ol class="steps rv">
+      <li><b>診断する</b><span>5つのAI × 30問 × 各7回。1,050の回答から、今の出方を数字にする。</span></li>
+      <li><b>土台を整える</b><span>表記・会社情報・構造化データ・ファクトシートを、AIが読める形にそろえる。</span></li>
+      <li><b>第三者に語ってもらう</b><span>編集部への情報提供、リリース、調査PRで、第三者の記事を積み上げる。</span></li>
+      <li><b>毎月測る</b><span>AIでの推され方と指名検索を毎月計測し、施策と並べて確かめる。</span></li>
+    </ol>
     <a class="btn rv" href="https://ai-aimo.com/" target="_blank" rel="noopener">AIMOのサイトを見る ↗</a>
   </div>
 </section>
