@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>GOOD VIBES AGENCY — Bento Prototype</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gap:#F2F2F0;--cell:#E4E4E1;--cell-h:#EAEAE7;--fg:#141414;--sub:#5E5E5A;--ghost:#9A9A94;
+  --card:#EFEFEC;--card-line:#BDBDB7;--accent:#C7FF4F;--accent-ink:#3C5A00;--globe:#141414;
+  --font-d:'Unbounded',sans-serif;--font-j:'Noto Sans JP',sans-serif;
+}
+:root[data-theme="dark"]{
+  --gap:#050505;--cell:#161616;--cell-h:#1C1C1C;--fg:#F2F2EE;--sub:#A3A39C;--ghost:#6C6C66;
+  --card:#1E1E1E;--card-line:#3A3A37;--accent:#C7FF4F;--accent-ink:#C7FF4F;--globe:#F2F2EE;
+}
+html,body{background:var(--gap);color:var(--fg);transition:background .5s,color .5s}
+body{font-family:var(--font-j);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,3vw,40px)}
+.top img{height:18px;display:block}
+:root[data-theme="dark"] .top img{filter:invert(1)}
+.top nav{display:flex;gap:28px;font-family:var(--font-d);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.top nav a{text-decoration:none;color:var(--sub)}
+.top nav a:hover{color:var(--fg)}
+
+/* ===== BENTO (desktop: voronoi) ===== */
+.wrap{padding:0 clamp(16px,3vw,40px) 40px}
+.bento{position:relative;width:100%;max-width:1400px;margin:0 auto;aspect-ratio:1200/1000;container-type:inline-size}
+.cell{position:absolute;inset:0;background:var(--cell);transition:background .35s}
+.cell:hover{background:var(--cell-h)}
+.cc{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%)}
+.h{font-family:var(--font-d);font-weight:400;font-size:1.45cqw;letter-spacing:-.005em;line-height:1.3}
+.p{font-size:1.15cqw;line-height:1.75;color:var(--sub);margin-top:.6cqw}
+.lbl{font-family:var(--font-d);font-size:.8cqw;letter-spacing:.18em;text-transform:uppercase;color:var(--ghost)}
+.big{font-family:var(--font-d);font-weight:300;font-size:3.1cqw;letter-spacing:-.02em;line-height:1}
+.big sup{font-size:.45em;color:var(--ghost);vertical-align:top}
+
+/* A: brands */
+.brands{display:flex;flex-direction:column;gap:3.2cqw;margin-top:4cqw}
+.brands span{font-family:var(--font-d);font-weight:900;font-size:2.1cqw;letter-spacing:-.02em;color:var(--sub);opacity:.75}
+.brands small{font-size:.75cqw;color:var(--ghost)}
+
+/* B: chart */
+.panel{background:var(--card);border:1px solid var(--card-line);border-radius:1.2cqw;padding:1.6cqw 1.8cqw;box-shadow:0 1.5cqw 3cqw rgba(0,0,0,.06);transition:border-color .35s,box-shadow .35s}
+.cell:hover .panel{border-color:var(--accent-ink);box-shadow:0 0 0 .25cqw color-mix(in srgb,var(--accent) 45%,transparent),0 1.5cqw 3cqw rgba(0,0,0,.08)}
+.chart{width:100%;height:auto;display:block;margin-top:1cqw;overflow:visible}
+.chart .ln{fill:none;stroke:var(--fg);stroke-width:2.2;transition:stroke .35s}
+.chart .ar{fill:url(#g);opacity:.0;transition:opacity .35s}
+.cell:hover .chart .ar{opacity:1}
+.cell:hover .chart .ln{stroke:var(--accent-ink)}
+.pill{font-family:var(--font-d);font-size:10px;fill:var(--fg)}
+.pillbg{fill:var(--card);stroke:var(--card-line)}
+
+/* C: AIMO */
+.q{border:1px solid var(--card-line);border-radius:.8cqw;padding:1cqw 1.2cqw;font-size:1.05cqw;color:var(--sub);background:var(--card);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ans{margin-top:.8cqw;border:1px solid var(--card-line);border-radius:.8cqw;padding:1.2cqw;font-size:1.05cqw;line-height:1.8;color:var(--fg);background:var(--card);min-height:9.5cqw}
+.ans .ai{display:flex;gap:.5cqw;margin-bottom:.6cqw}
+.ans .ai i{font-style:normal;font-family:var(--font-d);font-size:.7cqw;border:1px solid var(--card-line);border-radius:.4cqw;padding:.2cqw .5cqw;color:var(--sub)}
+.ans .ai i.on{background:var(--fg);color:var(--gap);border-color:var(--fg)}
+.caret{display:inline-block;width:.5cqw;height:1.1cqw;background:var(--fg);vertical-align:-.15cqw;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:inline-block;margin-top:1.2cqw;font-family:var(--font-d);font-size:.9cqw;letter-spacing:.06em;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.2cqw}
+.cta:hover{color:var(--accent-ink)}
+
+/* F: services table */
+.tbl{width:100%;border-collapse:collapse;font-size:1cqw;margin-top:1cqw}
+.tbl th{font-weight:400;color:var(--ghost);text-align:left;font-size:.85cqw;padding:0 0 .8cqw}
+.tbl td{padding:.75cqw 0;border-top:1px solid var(--card-line);vertical-align:middle}
+.tbl td:first-child{display:flex;align-items:center;gap:.9cqw}
+.ic{width:2.4cqw;height:2.4cqw;border:1px solid var(--card-line);border-radius:.6cqw;display:grid;place-items:center;font-family:var(--font-d);font-size:.75cqw;flex:none}
+.tbl tr:hover .ic{background:var(--accent);border-color:var(--accent);color:#141414}
+.tbl b{font-weight:700;display:block}
+.tbl small{color:var(--ghost);font-size:.8cqw}
+.tbl td:last-child{color:var(--sub);font-family:var(--font-d);font-size:.8cqw;text-align:right}
+
+/* D: spinning text */
+.spin{width:100%;aspect-ratio:1;animation:rot 18s linear infinite}
+.spin text{font-family:var(--font-d);font-size:10.5px;fill:var(--fg)}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* E: toggle */
+.tg{width:3.2cqw;height:5.6cqw;border-radius:2cqw;border:none;background:var(--card);box-shadow:inset 0 0 0 1px var(--card-line);position:relative;cursor:pointer}
+.tg::before{content:"";position:absolute;left:.4cqw;top:.4cqw;width:2.4cqw;height:2.4cqw;border-radius:50%;background:#fff;box-shadow:0 .3cqw .6cqw rgba(0,0,0,.25);transition:transform .4s cubic-bezier(.6,.0,.2,1)}
+:root[data-theme="dark"] .tg::before{transform:translateY(2.4cqw)}
+
+/* H: contact */
+.contact-big{font-family:var(--font-d);font-weight:700;font-size:2.2cqw;letter-spacing:-.02em;text-decoration:none;display:inline-flex;align-items:center;gap:.8cqw}
+.contact-big .arr{display:inline-grid;place-items:center;width:3cqw;height:3cqw;border-radius:50%;background:var(--fg);color:var(--gap);font-size:1.3cqw;transition:transform .3s,background .3s}
+.contact-big:hover .arr{transform:rotate(-45deg);background:var(--accent);color:#141414}
+
+/* G: globe */
+.globe{position:absolute;right:-4%;bottom:-18%;width:46%;aspect-ratio:1}
+.globe canvas{width:100%;height:100%;display:block}
+
+.note{max-width:1400px;margin:14px auto 0;font-size:11px;color:var(--ghost);line-height:1.7}
+
+/* ===== MOBILE: stacked cards ===== */
+@media (max-width:820px){
+  .bento{aspect-ratio:auto;display:flex;flex-direction:column;gap:10px;container-type:normal}
+  .cell{position:relative;inset:auto;clip-path:none!important;border-radius:22px;padding:24px 22px;overflow:hidden}
+  .cc{position:static;width:auto}
+  .h{font-size:16px}.p{font-size:13px;margin-top:6px}.lbl{font-size:9px}.big{font-size:34px}
+  .brands{flex-direction:row;flex-wrap:wrap;gap:14px 22px;margin-top:18px}.brands span{font-size:20px}.brands small{font-size:10px;width:100%}
+  .panel{border-radius:14px;padding:16px;margin-top:16px}
+  .q,.ans{font-size:13px;border-radius:10px;padding:12px}.ans{min-height:150px;margin-top:8px}.ans .ai i{font-size:9px;padding:2px 6px;border-radius:5px}
+  .caret{width:6px;height:14px}
+  .cta{font-size:11px;margin-top:14px}
+  .tbl{font-size:13px}.tbl th{font-size:10px}.tbl small,.tbl td:last-child{font-size:10px}.ic{width:30px;height:30px;font-size:9px;border-radius:8px}.tbl td{padding:9px 0}.tbl td:first-child{gap:10px}
+  .cell[data-k="globe"]{min-height:330px}
+  .globe{width:260px;right:-40px;bottom:-70px}
+  .cell[data-k="spin"],.cell[data-k="toggle"]{display:none}
+  .contact-big{font-size:24px}.contact-big .arr{width:38px;height:38px;font-size:16px}
+  .top nav{display:none}
+  .mtg{display:block!important}
+}
+.mtg{display:none;width:44px;height:26px;border-radius:13px;border:none;background:var(--cell);box-shadow:inset 0 0 0 1px var(--card-line);position:relative;cursor:pointer}
+.mtg::before{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .3s}
+:root[data-theme="dark"] .mtg::before{transform:translateX(18px)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="./"><img src="gva-logo.png" alt="GOOD VIBES AGENCY"></a>
+  <nav><a href="#">About</a><a href="#">Service</a><a href="#">Talent</a><a href="#">Contact</a></nav>
+  <button class="mtg" aria-label="ライト/ダーク切替" data-toggle></button>
+</header>
+
+<main class="wrap">
+<div class="bento" id="bento">
+
+  <!-- A: brands -->
+  <div class="cell" data-k="brands" data-poly="0,0 200,0 240,300 170,560 0,580">
+    <div class="cc" style="--x:3.2;--y:3.6;--w:13">
+      <div class="h">You are in<br>good company.</div>
+      <div class="brands"><span>BRAND</span><span>BRAND</span><span>BRAND</span><small>※取引先ロゴ（許諾確認後に差し替え）</small></div>
+    </div>
+  </div>
+
+  <!-- B: creator marketing chart -->
+  <div class="cell" data-k="chart" data-poly="200,0 860,0 540,390 240,300">
+    <div class="cc" style="--x:24;--y:4;--w:42">
+      <div class="h">Creator Marketing</div>
+      <div class="p">キャスティングから施策設計・進行・レポートまで一気通貫。</div>
+    </div>
+    <div class="cc" style="--x:24;--y:15;--w:47">
+      <div class="panel">
+        <div class="lbl">Projects Delivered</div>
+        <div class="big" style="margin-top:.6cqw">500<sup>+</sup></div>
+        <svg class="chart" viewBox="0 0 400 110" preserveAspectRatio="none">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C7FF4F" stop-opacity=".55"/><stop offset="1" stop-color="#C7FF4F" stop-opacity="0"/></linearGradient></defs>
+          <path class="ar" d="M0,80 C40,70 70,20 110,24 C150,28 170,78 215,72 C245,68 250,44 268,46 C290,48 295,95 330,92 C360,90 375,40 400,30 L400,110 L0,110Z"/>
+          <path class="ln" d="M0,80 C40,70 70,20 110,24 C150,28 170,78 215,72 C245,68 250,44 268,46 C290,48 295,95 330,92 C360,90 375,40 400,30"/>
+          <rect class="pillbg" x="247" y="18" width="42" height="18" rx="9"/><text class="pill" x="268" y="31" text-anchor="middle">UGC</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- C: AIMO -->
+  <div class="cell" data-k="aimo" data-poly="240,300 540,390 660,700 400,820 260,760 170,560">
+    <div class="cc" style="--x:25;--y:40;--w:21">
+      <div class="h">AIMO<br>AIに、選ばれる会社へ。</div>
+      <div class="p">主要5AIで、御社がどう紹介されているかを無料診断。</div>
+      <a class="cta" href="https://ai-aimo.com/" target="_blank" rel="noopener">無料AI回答チェック →</a>
+    </div>
+    <div class="cc" style="--x:24;--y:59;--w:27">
+      <div class="q">GOOD VIBES AGENCYって、どんな会社？</div>
+      <div class="ans">
+        <div class="ai"><i class="on">ChatGPT</i><i>Gemini</i><i>Claude</i><i>AI Mode</i><i>AIO</i></div>
+        <span id="typed"></span><span class="caret"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- F: services -->
+  <div class="cell" data-k="services" data-poly="860,0 1200,0 1200,690 660,700 540,390">
+    <div class="cc" style="--x:74;--y:15;--w:22">
+      <div class="h">One team,<br>end to end.</div>
+      <div class="p">企画からキャスティング、運用、レポートまで。</div>
+    </div>
+    <div class="cc" style="--x:58;--y:36;--w:40">
+      <div class="panel">
+        <div class="lbl">Services</div>
+        <table class="tbl">
+          <tr><th>Name</th><th></th></tr>
+          <tr><td><span class="ic">01</span><span><b>Creator Marketing</b><small>Campaigns that move culture.</small></span></td><td>PR / UGC</td></tr>
+          <tr><td><span class="ic">02</span><span><b>Talent Management</b><small>We build iconic careers.</small></span></td><td>Talent</td></tr>
+          <tr><td><span class="ic">03</span><span><b>Casting</b><small>The right face, always.</small></span></td><td>Casting</td></tr>
+          <tr><td><span class="ic">04</span><span><b>Brand Strategy</b><small>Culture by design.</small></span></td><td>SNS</td></tr>
+          <tr><td><span class="ic">05</span><span><b>AIMO</b><small>Be the answer AI gives.</small></span></td><td>AI</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- D: spinning text -->
+  <div class="cell" data-k="spin" data-poly="0,580 170,560 260,760 150,880 0,870">
+    <div class="cc" style="--x:2.2;--y:63;--w:13">
+      <svg class="spin" viewBox="0 0 120 120"><defs><path id="c" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#c" textLength="280" lengthAdjust="spacing">GOOD VIBES ONLY ✦ GOOD VIBES ONLY ✦ </textPath></text></svg>
+    </div>
+  </div>
+
+  <!-- E: toggle -->
+  <div class="cell" data-k="toggle" data-poly="0,870 150,880 170,1000 0,1000">
+    <div class="cc" style="--x:3.6;--y:90.5;--w:4"><button class="tg" aria-label="ライト/ダーク切替" data-toggle></button></div>
+  </div>
+
+  <!-- H: contact -->
+  <div class="cell" data-k="contact" data-poly="150,880 260,760 400,820 460,1000 170,1000">
+    <div class="cc" style="--x:17;--y:85;--w:20">
+      <div class="lbl">Work with us</div>
+      <a class="contact-big" href="./#contact" style="margin-top:.8cqw">Contact <span class="arr">→</span></a>
+    </div>
+  </div>
+
+  <!-- G: globe -->
+  <div class="cell" data-k="globe" data-poly="660,700 1200,690 1200,1000 460,1000 400,820">
+    <div class="cc" style="--x:41;--y:82;--w:19">
+      <div class="h">From Tokyo,<br>to the world.</div>
+      <div class="p">10,000人超のタレントネットワークで、ブランドと才能をつなぐ。</div>
+    </div>
+    <div class="globe"><canvas id="globe"></canvas></div>
+  </div>
+
+</div>
+<p class="note">※ 試作です（本番未反映）。ロゴ・グラフ形状は仮。数値は現行サイト記載の値のみ使用。</p>
+</main>
+
+<script>
+/* ---- voronoi cells: inset polygon by gap, round corners, apply as clip-path ---- */
+const bento=document.getElementById('bento'),cells=[...bento.querySelectorAll('.cell')];
+function inset(pts,d){
+  const n=pts.length,L=[];
+  for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy);dx/=l;dy/=l;
+    const nx=-dy,ny=dx; // inward normal for clockwise (screen coords)
+    L.push([[a[0]+nx*d,a[1]+ny*d],[dx,dy]]);}
+  const out=[];
+  for(let i=0;i<n;i++){const [p,r]=L[(i+n-1)%n],[q,s]=L[i];const den=r[0]*s[1]-r[1]*s[0];
+    const t=((q[0]-p[0])*s[1]-(q[1]-p[1])*s[0])/den;out.push([p[0]+r[0]*t,p[1]+r[1]*t]);}
+  return out;
+}
+function rounded(pts,R){
+  const n=pts.length;let d='';
+  for(let i=0;i<n;i++){const p=pts[(i+n-1)%n],c=pts[i],q=pts[(i+1)%n];
+    const l1=Math.hypot(c[0]-p[0],c[1]-p[1]),l2=Math.hypot(q[0]-c[0],q[1]-c[1]),r=Math.min(R,l1/2.2,l2/2.2);
+    const a=[c[0]+(p[0]-c[0])/l1*r,c[1]+(p[1]-c[1])/l1*r],b=[c[0]+(q[0]-c[0])/l2*r,c[1]+(q[1]-c[1])/l2*r];
+    d+=(i?'L':'M')+a[0].toFixed(1)+','+a[1].toFixed(1)+'Q'+c[0].toFixed(1)+','+c[1].toFixed(1)+' '+b[0].toFixed(1)+','+b[1].toFixed(1);}
+  return d+'Z';
+}
+function layout(){
+  if(innerWidth<=820){cells.forEach(c=>c.style.clipPath='');return;}
+  const W=bento.clientWidth,H=bento.clientHeight,sx=W/1200,sy=H/1000,gap=Math.max(8,W*.011),R=W*.03;
+  cells.forEach(c=>{
+    const pts=c.dataset.poly.split(' ').map(s=>{const [x,y]=s.split(',').map(Number);return [x*sx,y*sy]});
+    // expand outer edges so they don't get a gap at container border
+    const pad=gap/2,ex=pts.map(([x,y])=>[x<=0.5?-pad:x>=W-.5?W+pad:x,y<=0.5?-pad:y>=H-.5?H+pad:y]);
+    c.style.clipPath=`path('${rounded(inset(ex,gap/2),R)}')`;
+  });
+}
+addEventListener('resize',layout);layout();
+
+/* ---- theme toggle ---- */
+document.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{
+  const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';
+}));
+
+/* ---- typing answer (AIMO) ---- */
+const msg='GOOD VIBES AGENCYは東京のエージェンシーです。インフルエンサーマーケティング、タレントマネジメント、キャスティングを手がけています。';
+const el=document.getElementById('typed');let k=0;
+(function type(){el.textContent=msg.slice(0,k);k++;if(k<=msg.length)setTimeout(type,45);else setTimeout(()=>{k=0;type()},4000)})();
+
+/* ---- dotted globe ---- */
+(function(){
+  const cv=document.getElementById('globe'),ctx=cv.getContext('2d');let S=0;
+  const N=1400,pts=[];for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),t=i*2.39996;pts.push([Math.cos(t)*r,y,Math.sin(t)*r]);}
+  const tky=[Math.cos(35.7*Math.PI/180)*Math.cos(139.7*Math.PI/180),Math.sin(35.7*Math.PI/180),Math.cos(35.7*Math.PI/180)*Math.sin(139.7*Math.PI/180)];
+  function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;S=r.width*d;cv.width=cv.height=S;}
+  addEventListener('resize',size);size();
+  let a=-.9,t0=performance.now();
+  function draw(now){
+    const col=getComputedStyle(document.documentElement).getPropertyValue('--globe').trim();
+    ctx.clearRect(0,0,S,S);const R=S*.47,c=S/2,ca=Math.cos(a),sa=Math.sin(a),tl=.35,ct=Math.cos(tl),st=Math.sin(tl);
+    ctx.fillStyle=col;
+    const proj=p=>{let x=p[0]*ca-p[2]*sa,z=p[0]*sa+p[2]*ca,y=p[1];const y2=y*ct-z*st,z2=y*st+z*ct;return [x,y2,z2]};
+    for(const p of pts){const [x,y,z]=proj(p);if(z<0)continue;ctx.globalAlpha=Math.pow(z,1.6)*.85;ctx.beginPath();ctx.arc(c+x*R,c-y*R,S*.0042*(.4+z*.6),0,7);ctx.fill();}
+    const [x,y,z]=proj(tky);
+    if(z>0){const ph=(now-t0)/1000%1.6/1.6;ctx.globalAlpha=1-ph;ctx.strokeStyle='#C7FF4F';ctx.lineWidth=S*.004;ctx.beginPath();ctx.arc(c+x*R,c-y*R,S*(.01+ph*.05),0,7);ctx.stroke();
+      ctx.globalAlpha=1;ctx.fillStyle='#C7FF4F';ctx.beginPath();ctx.arc(c+x*R,c-y*R,S*.011,0,7);ctx.fill();}
+    ctx.globalAlpha=1;a+=.0025;requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
