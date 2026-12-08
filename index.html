@@ -88,7 +88,7 @@ section{position:relative;overflow-x:clip}
 .stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
 .vt{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.4vw,52px);line-height:1.6;letter-spacing:.16em;max-height:78vh}
 .vt span{display:inline-block}
-.vt .lat{text-orientation:sideways;letter-spacing:.06em;padding:.3em 0}
+.vt .lat{text-orientation:upright;letter-spacing:-.22em;line-height:1;padding-bottom:.25em}.vt .lat i{display:inline-block;inline-size:.35em}
 .vt .tcy{text-combine-upright:all;letter-spacing:0}
 #vision .vt{max-height:none}
 .ill{width:min(100%,440px);height:auto;max-height:76vh}
@@ -195,24 +195,19 @@ section{position:relative;overflow-x:clip}
 @keyframes float{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
 
 /* ===== CONTACT ===== */
-.contact{background:var(--navy);color:#fff;padding:22vh var(--pad) 140px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:30px}
+.contact{background:var(--navy);color:#fff;padding:0 var(--pad);text-align:center}
+.cwrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:72px;padding:120px 0}
 .contact .cta{align-self:center;background:none;color:#fff;border:1px solid #fff;padding:16px 48px;font-size:14px;font-weight:300;letter-spacing:.24em}.contact .cta:hover{background:#fff;color:var(--navy)}
-.foot{margin-top:16vh;display:flex;flex-direction:column;align-items:center;gap:40px}
+.foot{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:80px 0 120px}
 .flogo{width:clamp(88px,7vw,110px);height:auto;filter:brightness(0) invert(1)}
-.flinks{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px 36px;font-weight:300;font-size:13px;letter-spacing:.08em}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px 36px;font-weight:300;font-size:14px;letter-spacing:.08em}
 .flinks summary{list-style:none;cursor:pointer}.flinks summary::-webkit-details-marker{display:none}
 .cobtn{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;padding:0}
 .codl[hidden]{display:none}
 .agency .rail,.aimo .left{padding-bottom:72px}
-.codl{max-width:340px;margin:-12px auto 0;color:var(--navy);background:#fff;border-radius:18px;padding:16px 20px;text-align:left;font-size:13px;font-weight:500;line-height:1.8;display:grid;grid-template-columns:auto auto;gap:2px 16px;box-shadow:0 10px 30px rgba(11,30,91,.15)}
+.codl{max-width:340px;margin:0 auto;color:var(--navy);background:#fff;border-radius:18px;padding:16px 20px;text-align:left;font-size:13px;font-weight:500;line-height:1.8;display:grid;grid-template-columns:auto auto;gap:2px 16px;box-shadow:0 10px 30px rgba(11,30,91,.15)}
 .codl dt{font-weight:700;white-space:nowrap}.codl dd a{color:var(--blue)}
-@media(min-width:821px){
-  .contact{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-items:center;justify-items:center;min-height:100vh;padding:16vh var(--pad) 14vh;gap:0 4vw}
-  .contact .vt{grid-column:1;grid-row:1/3}
-  .contact .cta{grid-column:2;grid-row:1;align-self:end}
-  .foot{grid-column:2;grid-row:2;align-self:start;margin-top:12vh}
-}
-.ig{display:block;width:24px;height:24px;color:#fff}.ig svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8}
+@media(min-width:821px){.cwrap{flex-direction:row;gap:14vw}}
 .btn{align-self:flex-start;display:inline-flex;align-items:center;gap:14px;background:var(--navy);color:#fff;border-radius:99px;padding:20px 30px;font-weight:700;font-size:clamp(14px,1.2vw,17px);letter-spacing:.04em;transition:background .3s}
 .btn:hover{background:var(--blue)}
 .info{font-size:13px;line-height:2}
@@ -221,7 +216,7 @@ section{position:relative;overflow-x:clip}
 
 /* ===== PHONE: number → illustration with the vertical title laid over it → text → accordion ===== */
 @media (max-width:820px){
-  .fv .copy,.fv .copy2{font-size:24px;top:76px}
+  .fv .copy,.fv .copy2{font-size:24px;top:0;bottom:0;margin:auto 0;height:max-content}
   .fv .en{bottom:84px;right:auto;left:var(--pad)}
   .chap{grid-template-columns:minmax(0,1fr);grid-template-areas:"num" "title" "art";min-height:0;padding:80px var(--pad) 90px;row-gap:24px}
   .chap .left{display:contents}
@@ -233,10 +228,9 @@ section{position:relative;overflow-x:clip}
   .vt{font-size:28px;max-height:none}
   .chap .desc,.chap .acc,.chap .tail,.chap .sign,.chap .no,.chap .btn,.chap .info,.chap .note{margin-top:4px}
   .vision .stick{padding:8px 0 16px}
-  .contact{min-height:100svh;padding:96px var(--pad) 64px;gap:18px}
-  .contact .foot{margin-top:2vh;gap:24px}
-  .contact .vt{font-size:22px;letter-spacing:.1em}
-  .foot{gap:36px}.flinks{gap:12px 30px}
+  .cwrap{min-height:100svh;gap:60px;padding:100px 0}
+  .contact .vt{font-size:26px}
+  .foot{min-height:100svh;gap:36px}.flinks{gap:12px 32px}
   .sigband{padding:0 0 120px}
   .sig{font-size:64px}
   .acc details{padding:0 20px}
@@ -372,7 +366,7 @@ section{position:relative;overflow-x:clip}
       <details><summary><span>思いの先に気づき、期待の先を届ける。<small>VALUE 03</small></span></summary><div class="in">依頼の言葉の奥にある本当の願いに気づき、期待の一歩先の結果を届ける。</div></details>
     </div>
   </div>
-  <div class="stick"><h2 class="vt v">世界を、<br><span class="keep lat">GOOD VIBES</span>に<br>する。</h2></div>
+  <div class="stick"><h2 class="vt v">世界を、<br><span class="keep lat">GOOD<i></i>VIBES</span>に<br>する。</h2></div>
   <div class="stick art">
     <svg class="ill" viewBox="0 0 440 560" aria-hidden="true">
       <circle cx="220" cy="330" r="150" fill="#FFC93C"/>
@@ -456,16 +450,17 @@ section{position:relative;overflow-x:clip}
 <!-- CONTACT -->
 <section class="contact grain" id="contact">
   <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 160 C360 160 1080 160 1440 160 L1440 160 Z"/></svg>
-  <h2 class="vt v">人生を変える体験を、<br>一緒に仕掛けませんか。</h2>
-  <a class="btn cta rv" href="mailto:contact@goodvibesagency.tokyo">CONTACT</a>
+  <div class="cwrap">
+    <h2 class="vt v">人生を変える体験を、<br>一緒に仕掛けませんか。</h2>
+    <a class="btn cta rv" href="mailto:contact@goodvibesagency.tokyo">CONTACT</a>
+  </div>
   <footer class="foot">
     <img class="flogo" src="gva-logo-stack.png" alt="GOOD VIBES AGENCY" width="460" height="251" loading="lazy">
     <nav class="flinks">
       <button class="cobtn" type="button" aria-expanded="false" aria-controls="codl">COMPANY</button>
-      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="privacy.html">Privacy Policy</a>
     </nav>
     <dl class="codl" id="codl" hidden><dt>会社名</dt><dd>株式会社GOOD VIBES AGENCY</dd><dt>設立</dt><dd>2025年3月</dd><dt>代表</dt><dd>代表取締役 高橋 徹</dd><dt>所在地</dt><dd>〒150-0043<br>東京都渋谷区道玄坂1丁目10番8号<br>渋谷道玄坂東急ビル2F−C</dd><dt>事業</dt><dd>PR事業／エージェンシー事業／<br>AI検索対策 <a href="https://ai-aimo.com/" target="_blank" rel="noopener">AIMO ↗</a></dd><dt>連絡先</dt><dd>contact@goodvibesagency.tokyo</dd></dl>
-    <a class="ig" href="https://www.instagram.com/gva_casting/" target="_blank" rel="noopener" aria-label="Instagram @gva_casting"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
   </footer>
 </section>
 
@@ -474,16 +469,16 @@ section{position:relative;overflow-x:clip}
 (function(){
   const s=document.getElementById('scene'),NS='http://www.w3.org/2000/svg';let P=s;
   const el=(t,a,p=P)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
-  if(matchMedia('(max-width:820px)').matches){s.setAttribute('viewBox','0 0 400 860');
+  if(matchMedia('(max-width:820px)').matches){s.setAttribute('viewBox','0 0 400 860');s.setAttribute('preserveAspectRatio','xMidYMid slice');
   P=el('g',{id:'fwg'},s);
-  [[72,170,48,'#FFC93C',0],[332,250,58,'#FF5A3C',-1.8],[58,410,30,'#FFF4E0',-3],[350,470,34,'#FFF4E0',-1]].forEach(([x,y,r,c,d])=>{
+  [[66,330,40,'#FFC93C',0],[338,400,46,'#FF5A3C',-1.8],[56,560,28,'#FFF4E0',-3],[346,610,30,'#FFF4E0',-1]].forEach(([x,y,r,c,d])=>{
     const g=el('g',{class:'fw',style:`transform-origin:${x}px ${y}px;animation-delay:${d}s`});
     for(let i=0;i<22;i++){const a=i/22*Math.PI*2,r1=r*.28,r2=r*(i%2?.8:1);
       el('line',{x1:x+Math.cos(a)*r1,y1:y+Math.sin(a)*r1,x2:x+Math.cos(a)*r2,y2:y+Math.sin(a)*r2,stroke:c,'stroke-width':2.4,'stroke-linecap':'round'},g);}});
   P=el('g',{id:'lng'},s);
-  el('path',{d:'M-10 548 Q200 610 410 540',fill:'none',stroke:'#0B1E5B','stroke-width':2});
+  el('path',{d:'M-10 178 Q200 240 410 170',fill:'none',stroke:'#0B1E5B','stroke-width':2});
   const cols=['#FF5A3C','#FFC93C','#FFF4E0'];
-  for(let i=0;i<8;i++){const x=22+i*51,t=(x+10)/420,y=(1-t)*(1-t)*548+2*(1-t)*t*610+t*t*540;
+  for(let i=0;i<8;i++){const x=22+i*51,t=(x+10)/420,y=(1-t)*(1-t)*178+2*(1-t)*t*240+t*t*170;
     const g=el('g',{class:'lan',style:`animation-delay:${-i*.7}s`});
     el('line',{x1:x,y1:y,x2:x,y2:y+8,stroke:'#0B1E5B','stroke-width':1.6},g);
     el('rect',{x:x-12,y:y+8,width:24,height:32,rx:11,fill:cols[i%3]},g);
@@ -546,7 +541,7 @@ document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  gsap.registerPlugin(ScrollTrigger);
+  gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
   document.querySelectorAll('section').forEach((sec,i)=>sec.style.zIndex=i+1);
   // FV: crowd sinks, lanterns and fireworks drift up, centre copy hands over
   gsap.timeline({scrollTrigger:{trigger:'.fv',start:'top top',end:'+=130%',scrub:1,pin:true}})
@@ -565,11 +560,11 @@ if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   function deck(pinEl){
     const cards=gsap.utils.toArray('#deck .card'),n=cards.length,q=document.getElementById('q');let cur=0;
     cards.forEach((c,i)=>{c.style.zIndex=n-i;gsap.set(c,{rotate:i?(i%2?6:-5):0,x:i?(i%2?14:-14):0,scale:i?.97:1,yPercent:0});gsap.set(c.children,{autoAlpha:i?0:1})});
-    const H=1,F=1,S=H+F,total=(n-1)*S+H;  // each card rests for a stretch of scroll (H), then flies (F)
-    const tl=gsap.timeline({scrollTrigger:{trigger:pinEl,start:'top top',end:()=>'+='+(n-1)*innerHeight*1.3,scrub:.8,pin:true,invalidateOnRefresh:true,
-      onUpdate:self=>{const k=Math.min(n-1,Math.floor((self.progress*total+S-H-F/2)/S));if(k!==cur){cur=k;gsap.timeline().to(q,{autoAlpha:0,y:-8,duration:.15}).add(()=>q.innerHTML=cards[k].dataset.q).to(q,{autoAlpha:1,y:0,duration:.25})}}}});
+    const H=1,F=1,S=H+F,H0=.3,total=H0+(n-2)*S+F+H;  // each card rests for a stretch of scroll (H), then flies (F)
+    const tl=gsap.timeline({scrollTrigger:{trigger:pinEl,start:'top top',end:()=>'+='+(n-1)*innerHeight*1.3,scrub:.6,pin:true,anticipatePin:1,invalidateOnRefresh:true,
+      onUpdate:self=>{const k=Math.min(n-1,Math.max(0,Math.floor((self.progress*total-H0-F/2)/S)+1));if(k!==cur){cur=k;gsap.timeline().to(q,{autoAlpha:0,y:-8,duration:.15}).add(()=>q.innerHTML=cards[k].dataset.q).to(q,{autoAlpha:1,y:0,duration:.25})}}}});
     tl.to({},{duration:total},0);
-    cards.slice(0,-1).forEach((c,i)=>{const t=i*S+H;tl.to(c,{yPercent:-150,rotate:i%2?12:-12,ease:'power2.in',duration:F},t).to(cards[i+1],{rotate:0,x:0,scale:1,ease:'power1.out',duration:F},t).to(cards[i+1].children,{autoAlpha:1,duration:.3},t+.7)});
+    cards.slice(0,-1).forEach((c,i)=>{const t=H0+i*S;tl.to(c,{yPercent:-150,rotate:i%2?12:-12,ease:'power1.inOut',duration:F},t).to(cards[i+1],{rotate:0,x:0,scale:1,ease:'power1.out',duration:F},t).to(cards[i+1].children,{autoAlpha:1,duration:.3},t+.7)});
   }
   // AGENCY: panels rise in one after another, phones tilt upright
   gsap.from('.panel',{y:90,autoAlpha:0,stagger:.12,ease:'power2.out',duration:1,scrollTrigger:{trigger:'.rail',start:'top 85%'}});
