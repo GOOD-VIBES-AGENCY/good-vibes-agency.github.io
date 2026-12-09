@@ -125,6 +125,9 @@ section{position:relative;overflow-x:clip}
 .svc .head{padding:0 clamp(24px,4vw,64px) 0 var(--pad);display:flex;gap:clamp(20px,2.4vw,36px);align-items:center;height:100%;position:relative;z-index:2;background:var(--cream)}
 .svc .head .vt{max-height:70vh}
 .svc .head .desc{max-width:220px;font-size:14px}
+.svc,.agency{position:relative}
+.stag{position:absolute;top:clamp(92px,13vh,130px);left:var(--pad);z-index:3;margin:0;color:var(--navy);font-weight:800;font-size:clamp(26px,2.6vw,40px);letter-spacing:.01em;line-height:1.05}
+.stag span{display:block;font-size:12px;font-weight:700;letter-spacing:.32em;margin-bottom:12px}
 .stage{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
 .q{min-height:3.2em;text-align:center;font-weight:700;font-size:clamp(18px,1.6vw,24px);line-height:1.6;letter-spacing:.04em}
 .deck{position:relative;width:clamp(290px,24vw,350px);aspect-ratio:10/15.5;max-height:66vh}
@@ -242,6 +245,8 @@ section{position:relative;overflow-x:clip}
   .svc{height:auto;display:block;padding:110px var(--pad) 0;overflow:visible}
   .svc .head{height:auto;padding:0 0 32px;flex-direction:column;align-items:center;background:none}
   .svc .head .vt{font-size:28px}
+  .stag{position:static;margin:0 var(--pad) 56px;font-size:30px}
+  .svc .stag{margin:0 0 56px}
   .svc .head .desc{max-width:none;text-align:center}
   .svc .head .no{text-align:center}
   .stage{height:100vh;gap:22px;padding:76px 0 92px}
@@ -385,12 +390,12 @@ section{position:relative;overflow-x:clip}
 
 <!-- SERVICE: PR -->
 <section class="svc grain" id="svc" data-light>
+  <p class="stag"><span>SERVICE</span>PR</p>
   <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 160 C360 160 1080 160 1440 160 L1440 160 Z"/></svg>
   <div class="head">
     <h2 class="vt v">PRで、<br>人を動かす。</h2>
     <div>
-      <div class="no">SERVICE · PR</div>
-      <p class="desc" style="margin-top:18px">人が実際に動く体験を、PRでつくる。もうひとつの車輪が、タレントマネジメント。</p>
+      <p class="desc">人が実際に動く体験を、PRでつくる。もうひとつの車輪が、インフルエンサーマネジメント。</p>
     </div>
   </div>
   <div class="stage"><p class="q" id="q">新店やPOPUPに、<br>人を集めたい。</p>
@@ -407,15 +412,15 @@ section{position:relative;overflow-x:clip}
 
 <!-- SERVICE: AGENCY -->
 <section class="agency grain" id="agency">
+  <p class="stag"><span>SERVICE</span>INFLUENCER<br>MANAGEMENT</p>
   <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 160 C360 160 1080 160 1440 160 L1440 160 Z"/></svg>
   <div class="head">
     <h2 class="vt v">才能を、<br>カルチャーに。</h2>
     <div>
-      <div class="no">SERVICE · TALENT MANAGEMENT</div>
-      <p class="desc" style="margin-top:18px">InstagramやTikTokを中心に活躍するインフルエンサー・クリエイターのマネジメントを行っています。案件の獲得から企画・進行、ブランディング、キャリア設計まで。一人ひとりの「らしさ」を伸ばしながら、ブランドと才能をつなぎます。</p>
+      <p class="desc">InstagramやTikTokを中心に活躍するインフルエンサー・クリエイターのマネジメントを行っています。案件の獲得から企画・進行、ブランディング、キャリア設計まで。一人ひとりの「らしさ」を伸ばしながら、ブランドと才能をつなぎます。</p>
     </div>
   </div>
-  <div class="rail" tabindex="0" role="region" aria-label="タレントマネジメントの仕組み">
+  <div class="rail" tabindex="0" role="region" aria-label="インフルエンサーマネジメントの仕組み">
     <article class="panel"><span class="bub">TALENT</span>
       <div class="ph"><div class="bar"></div><div class="num">15<small>MEMBERS</small></div><div class="mem"><i style="background:#FFC93C"></i><i style="background:#246BFF"></i><i style="background:#FF5A3C"></i><i style="background:#7468C2"></i><i style="background:#3C8C93"></i><i style="background:#FFC93C"></i><i style="background:#246BFF"></i><i style="background:#FF5A3C"></i><i style="background:#7468C2"></i><i style="background:#3C8C93"></i><i style="background:#FFC93C"></i><i style="background:#246BFF"></i><i style="background:#FF5A3C"></i><i style="background:#7468C2"></i><i style="background:#3C8C93"></i></div><div class="ln" style="margin-top:auto;width:60%"></div><div class="ln" style="width:40%"></div></div>
       <div class="tail"></div><div class="pn"><em>01</em><b>所属</b></div><p>15名のインフルエンサーが所属しています。</p></article>
