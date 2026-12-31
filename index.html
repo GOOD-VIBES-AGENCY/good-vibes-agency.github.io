@@ -221,34 +221,28 @@ section{position:relative;overflow-x:clip}
 .info dt{font-weight:700;letter-spacing:.16em;font-size:11px;margin-top:10px}
 .note{font-size:11px;opacity:.7}
 
-/* ===== ABOUT ===== */
-.about{background:var(--cream);color:var(--navy);padding:18vh var(--pad) 20vh}
-.about .wave{fill:var(--cream)}
-.abody{max-width:1080px;margin:0 auto}
-.about .stag{position:static;margin:0 0 20px}
-.about .vh{margin:0;font-weight:800;font-size:clamp(28px,3.2vw,48px);line-height:1.3;letter-spacing:.01em}
-.about .lead{max-width:720px;margin-top:28px}
-.ahd{display:flex;align-items:baseline;gap:18px;margin:clamp(64px,10vh,110px) 0 28px;padding-bottom:16px;border-bottom:1.5px solid currentColor}
-.ahd b{font-size:12px;font-weight:700;letter-spacing:.32em}
-.ahd h3{margin:0;font-size:clamp(17px,1.4vw,20px);font-weight:700;letter-spacing:.08em}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);list-style:none;padding:0;margin:0}
-.stats li{background:#fff;border-radius:22px;padding:clamp(22px,2.4vw,32px);box-shadow:0 10px 30px rgba(11,30,91,.07)}
-.stats strong{display:block;font-weight:800;font-style:italic;font-size:clamp(38px,3.6vw,56px);letter-spacing:-.04em;line-height:1;color:var(--blue)}
-.stats span{display:block;margin-top:12px;font-size:13px;font-weight:600;line-height:1.6;letter-spacing:.04em}
-.svcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px);list-style:none;padding:0;margin:0}
-.svcs li{display:grid;align-content:start;grid-template-columns:auto minmax(0,1fr);column-gap:18px;padding:22px 0;border-bottom:1px solid rgba(11,30,91,.16)}
-.svcs em{font-style:normal;font-weight:800;font-size:13px;letter-spacing:.1em;color:var(--coral);padding-top:3px}
-.svcs h4{margin:0 0 8px;font-size:clamp(15px,1.2vw,17px);font-weight:700;letter-spacing:.04em}
-.svcs p{grid-column:2;margin:0;font-size:14px;line-height:1.95;letter-spacing:.03em}
-.svcs a{display:inline-block;margin-top:8px;font-size:12px;font-weight:300;letter-spacing:.2em;color:var(--navy);border-bottom:1px solid currentColor;padding-bottom:2px}
-.svcs a::after{content:" →"}
-.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 22px}
-.chips li{border:1px solid currentColor;border-radius:99px;padding:8px 18px;font-size:14px;font-weight:500;letter-spacing:.04em}
-.alinks{display:flex;flex-wrap:wrap;gap:12px}
-.alinks a{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:99px;padding:16px 28px;font-size:14px;font-weight:700;letter-spacing:.06em;transition:background .3s}
-.alinks a:hover{background:var(--blue)}
-.alinks a::after{content:"→"}
-.about .note{margin-top:22px}
+/* ===== ABOUT: speech-bubble title · pill accordion · thin-line lists (same parts as the chapters) ===== */
+.about{background:var(--blue);color:#fff;padding:20vh var(--pad) 22vh}
+.about .wave{fill:var(--blue)}
+.abody{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(22px,2.6vw,32px)}
+.abub{position:relative;align-self:center;background:#fff;color:var(--blue);border-radius:50%;padding:clamp(34px,4vw,52px) clamp(56px,6vw,90px);text-align:center;margin-bottom:clamp(20px,4vh,40px)}
+.abub::after{content:"";position:absolute;left:24%;bottom:-26px;border:26px solid transparent;border-top-color:#fff;border-bottom:0;transform:rotate(28deg)}
+.abub b{display:block;font-weight:800;font-style:italic;font-size:clamp(52px,6vw,92px);letter-spacing:-.04em;line-height:1}
+.abub h2{margin:10px 0 0;font-size:clamp(14px,1.2vw,17px);font-weight:700;letter-spacing:.08em;color:var(--navy)}
+.about .no{margin-top:clamp(36px,6vh,64px)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,40px);list-style:none;padding:0;margin:0}
+.figs li{border-top:1px solid rgba(255,255,255,.55);padding:14px 0 20px}
+.figs span{display:block;font-size:11px;font-weight:500;letter-spacing:.06em;line-height:1.6;opacity:.85}
+.figs strong{display:block;margin-top:6px;font-weight:800;font-style:italic;font-size:clamp(32px,3vw,44px);letter-spacing:-.04em;line-height:1}
+.about .note{opacity:.8}
+.about .acc .in a,.about .desc a{color:#fff;border-bottom:1px solid currentColor}
+.acol{position:relative;border:1.5px solid currentColor;border-radius:26px;padding:clamp(30px,3.4vw,44px) clamp(24px,3vw,40px);text-align:center;margin-top:clamp(36px,6vh,64px)}
+.acol b{display:block;font-weight:800;font-style:italic;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.02em}
+.acol h3{margin:6px 0 16px;font-size:15px;font-weight:700;letter-spacing:.08em}
+.acol .desc{font-size:14px;line-height:2;text-align:left}
+.alinks{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:8px}
+.alinks a{display:inline-flex;align-items:center;height:44px;padding:0 28px;border:1px solid #fff;border-radius:99px;font-size:13px;font-weight:300;letter-spacing:.16em;transition:background .3s}
+.alinks a:hover{background:rgba(255,255,255,.12)}
 
 /* ===== PHONE: number → illustration with the vertical title laid over it → text → accordion ===== */
 @media (max-width:820px){
@@ -286,13 +280,6 @@ section{position:relative;overflow-x:clip}
   .deck{width:auto;height:min(50vh,420px);aspect-ratio:10/15.5;max-height:none}
   .agency{padding:110px 0 120px}
   .about{padding:90px var(--pad) 110px}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stats li{border-radius:18px;padding:20px 18px}
-  .stats strong{font-size:34px}
-  .stats span{font-size:12px}
-  .svcs{grid-template-columns:minmax(0,1fr)}
-  .ahd{margin-top:64px}
-  .chips li{font-size:13px;padding:7px 14px}
   .agency .head{flex-direction:column}
   .agency .head .desc{text-align:center}
   .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px var(--pad) 10px;scrollbar-width:none}
@@ -496,43 +483,41 @@ section{position:relative;overflow-x:clip}
 </section>
 
 <!-- ABOUT -->
-<section class="about grain" id="about" data-light>
+<section class="about grain" id="about">
   <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 160 C360 160 1080 160 1440 160 L1440 160 Z"/></svg>
   <div class="abody">
-    <p class="stag"><span>ABOUT</span></p>
-    <h2 class="vh">GOOD VIBES AGENCY <span style="white-space:nowrap">とは</span></h2>
-    <p class="desc lead">株式会社GOOD VIBES AGENCYは、東京・渋谷のPR・インフルエンサーエージェンシーです。インフルエンサーのキャスティング、UGC（口コミ）施策、@cosme・LIPS・Amazonの口コミ施策、イベント集客、旅の協賛企画、社員インフルエンサーの育成（PROSTA）、所属インフルエンサーのマネジメント、AI検索対策（AIMO）を提供しています。2025年3月に設立しました。</p>
+    <div class="abub rv"><b>ABOUT</b><h2>GOOD VIBES AGENCY とは</h2></div>
+    <p class="desc rv">株式会社GOOD VIBES AGENCYは、東京・渋谷のPR・インフルエンサーエージェンシーです。インフルエンサーのキャスティング、UGC（口コミ）施策、@cosme・LIPS・Amazonの口コミ施策、イベント集客、旅の協賛企画、社員インフルエンサーの育成（PROSTA）、所属インフルエンサーのマネジメント、AI検索対策（AIMO）を提供しています。2025年3月に設立しました。</p>
 
-    <div class="ahd"><b>01</b><h3>数字で見る GVA</h3></div>
-    <ul class="stats">
-      <li><strong>4,500+</strong><span>インフルエンサーネットワーク（全体）</span></li>
-      <li><strong>3,000+</strong><span>ナノインフルエンサーネットワーク（UGC口コミ施策）</span></li>
-      <li><strong>15</strong><span>所属インフルエンサー（名）</span></li>
-      <li><strong>1,000+</strong><span>口コミ施策の登録モニター</span></li>
-      <li><strong>500</strong><span>1イベントの最大動員数</span></li>
-      <li><strong>×8</strong><span>ナノインフルエンサー施策のエンゲージメント率（大型インフルエンサー比・最大）</span></li>
+    <h3 class="no rv">数字で見る GVA</h3>
+    <ul class="figs rv">
+      <li><span>インフルエンサーネットワーク（全体）</span><strong>4,500+</strong></li>
+      <li><span>ナノインフルエンサーネットワーク（UGC口コミ施策）</span><strong>3,000+</strong></li>
+      <li><span>所属インフルエンサー</span><strong>15</strong></li>
+      <li><span>口コミ施策の登録モニター</span><strong>1,000+</strong></li>
+      <li><span>1イベントの最大動員数</span><strong>500</strong></li>
+      <li><span>エンゲージメント率（大型インフルエンサー比・最大）</span><strong>×8</strong></li>
     </ul>
     <p class="note">掲載の数字は当サイトの各サービスページの記載に基づきます（2026年12月時点）。×8の出典：UGC口コミ施策ページ「GVA支援ブランドの実績データ」（2026年1月）。</p>
 
-    <div class="ahd"><b>02</b><h3>対応している領域</h3></div>
-    <ul class="svcs">
-      <li><em>01</em><h4>インフルエンサーのキャスティング</h4><p>目的に合わせて、インフルエンサーのリストを作成して提案します。インフルエンサーネットワークは 4,500+ です。</p></li>
-      <li><em>02</em><h4>UGC・口コミ施策</h4><p>フォロワー1,000〜10,000人のナノインフルエンサーを複数人起用し、Instagram・TikTok・Xで投稿します。ナノインフルエンサーのネットワークは 3,000名以上です。ステマ規制に対応し、PR表記を行います。<br><a href="/gva-ugc-lp/">UGC口コミ施策のページ</a></p></li>
-      <li><em>03</em><h4>@cosme・LIPS・Amazon の口コミ施策</h4><p>登録モニター 1,000+ 名による口コミ・レビューの獲得を、商品の発送から投稿URLの納品まで代行します。<br><a href="/gva-kuchikomi-lp/">口コミ施策のページ</a></p></li>
-      <li><em>04</em><h4>イベント集客</h4><p>展示会・POPUP・新店に、来場から投稿、購入まで対応します。1イベントの最大動員数は 500 です。</p></li>
-      <li><em>05</em><h4>旅の協賛企画</h4><p>ブランド、旅、インフルエンサーによる海外タイアップです。1企画あたりの投稿本数は 40 です。</p></li>
-      <li><em>06</em><h4>PROSTA</h4><p>社員を社内インフルエンサーに育てる支援です。半年でフォロワーが 4,285% 増えた事例があります。</p></li>
-      <li><em>07</em><h4>インフルエンサーマネジメント</h4><p>Instagram・TikTok を中心に活躍するインフルエンサー・クリエイターの案件獲得、企画・進行、ブランディング、キャリア設計を行います。所属インフルエンサーは 15名 です。</p></li>
-      <li><em>08</em><h4>AI検索対策（AIMO）</h4><p>ChatGPT・Gemini・Google AIモードなど5つのAIが御社をどう答えているかを計測し、AIが参照する情報を整える支援です。<br><a href="https://ai-aimo.com/" target="_blank" rel="noopener">ai-aimo.com</a></p></li>
-    </ul>
+    <h3 class="no rv">対応している領域</h3>
+    <div class="acc rv">
+      <details><summary><span>インフルエンサーのキャスティング<small>CASTING</small></span></summary><div class="in">目的に合わせて、インフルエンサーのリストを作成して提案します。インフルエンサーネットワークは 4,500+ です。</div></details>
+      <details><summary><span>UGC・口コミ施策<small>100UGC</small></span></summary><div class="in">フォロワー1,000〜10,000人のナノインフルエンサーを複数人起用し、Instagram・TikTok・Xで投稿します。ナノインフルエンサーのネットワークは 3,000名以上です。ステマ規制に対応し、PR表記を行います。詳細：<a href="/gva-ugc-lp/">UGC口コミ施策のページ</a></div></details>
+      <details><summary><span>@cosme・LIPS・Amazon の口コミ施策<small>REVIEW</small></span></summary><div class="in">登録モニター 1,000+ 名による口コミ・レビューの獲得を、商品の発送から投稿URLの納品まで代行します。詳細：<a href="/gva-kuchikomi-lp/">口コミ施策のページ</a></div></details>
+      <details><summary><span>イベント集客<small>EVENT</small></span></summary><div class="in">展示会・POPUP・新店に、来場から投稿、購入まで対応します。1イベントの最大動員数は 500 です。</div></details>
+      <details><summary><span>旅の協賛企画<small>TRAVEL</small></span></summary><div class="in">ブランド、旅、インフルエンサーによる海外タイアップです。1企画あたりの投稿本数は 40 です。</div></details>
+      <details><summary><span>PROSTA<small>EMPLOYEE INFLUENCER</small></span></summary><div class="in">社員を社内インフルエンサーに育てる支援です。半年でフォロワーが 4,285% 増えた事例があります。</div></details>
+      <details><summary><span>インフルエンサーマネジメント<small>MANAGEMENT</small></span></summary><div class="in">Instagram・TikTok を中心に活躍するインフルエンサー・クリエイターの案件獲得、企画・進行、ブランディング、キャリア設計を行います。所属インフルエンサーは 15名 です。</div></details>
+      <details><summary><span>AI検索対策（AIMO）<small>AIMO</small></span></summary><div class="in">ChatGPT・Gemini・Google AIモードなど5つのAIが御社をどう答えているかを計測し、AIが参照する情報を整える支援です。<a href="https://ai-aimo.com/" target="_blank" rel="noopener">ai-aimo.com</a></div></details>
+    </div>
 
-    <div class="ahd"><b>03</b><h3>向いているお客様</h3></div>
-    <ul class="chips"><li>美容・コスメ</li><li>スキンケア</li><li>ヘアケア</li><li>アパレル</li><li>サプリメント</li><li>新店・展示会</li><li>旅行・ホテル・航空</li></ul>
-    <p class="desc">SNSの口コミや体験を起点に認知・購買を増やしたい企業です。新店や展示会で来場者を増やしたい企業、@cosme・LIPS・Amazonの口コミを増やしたい企業、旅行・ホテル・航空などの協賛企画を検討している企業にも対応します。</p>
+    <div class="acol rv"><b>FOR YOU</b><h3>向いているお客様</h3>
+      <p class="desc">美容・コスメ、スキンケア、ヘアケア、アパレル、サプリメントなど、SNSの口コミや体験を起点に認知・購買を増やしたい企業です。新店や展示会で来場者を増やしたい企業、@cosme・LIPS・Amazonの口コミを増やしたい企業、旅行・ホテル・航空などの協賛企画を検討している企業にも対応します。</p>
+    </div>
 
-    <div class="ahd"><b>04</b><h3>よくある質問と支援事例</h3></div>
-    <p class="desc" style="margin-bottom:24px">費用の考え方や進め方、公開している支援事例をまとめています。</p>
-    <div class="alinks"><a href="/faq">よくある質問</a><a href="/cases">支援事例</a></div>
+    <h3 class="no rv" style="text-align:center">よくある質問と支援事例</h3>
+    <div class="alinks rv"><a href="/faq">よくある質問</a><a href="/cases">支援事例</a></div>
   </div>
 </section>
 
