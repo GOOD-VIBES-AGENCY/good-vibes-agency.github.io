@@ -226,6 +226,8 @@ section{position:relative;overflow-x:clip}
 .about .wave{fill:var(--blue)}
 .about .left{padding:20vh 0 22vh}
 .about .abub{align-self:flex-start;margin-bottom:12px}
+.arail,.apanel{display:contents}
+.apn{display:none}
 .bb{transform-box:fill-box;transform-origin:50% 100%}
 .bb.f{animation:bob 3.6s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-8px)}}
@@ -293,20 +295,26 @@ section{position:relative;overflow-x:clip}
   .aimo .left{padding:0}
   .about .abub{grid-area:num;justify-self:center;margin:0 0 40px}
   .about .left{padding:0}
-  .figs{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px}
-  .figs li{padding:10px 0 14px}
-  .figs span{font-size:9.5px;letter-spacing:0}
-  .figs strong{font-size:24px}
-  .about .acc{gap:8px}
-  .about .acc summary{padding:13px 0;font-size:15px}
-  .about .acc summary small{display:none}
-  .about .ill{width:62%}
-  .about.chap{row-gap:18px}
-  .about .desc{font-size:14px;line-height:1.95}
+  .about.chap{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"num num" "title art";column-gap:8px;row-gap:24px}
+  .about .stick:not(.art){padding-left:6px}
+  .about .vt{font-size:24px}
+  .about .ill{width:100%}
   .about .abub{padding:22px 44px}
   .about .abub b{font-size:44px}
   .about .abub h2{font-size:12px;margin-top:6px}
+  .arail{grid-column:1/-1;display:flex;align-items:stretch;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--pad));padding:4px var(--pad) 10px;scrollbar-width:none}
+  .arail::-webkit-scrollbar{display:none}
+  .apanel{flex:none;width:84vw;scroll-snap-align:center;display:flex;flex-direction:column;gap:16px;border:1.5px solid rgba(255,255,255,.85);border-radius:28px;padding:22px 18px 24px}
+  .apn{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;opacity:.8}
+  .about .apanel .no{margin:0}
+  .about .desc{font-size:14px;line-height:1.95}
   .about .note{font-size:10px}
+  .about .acc{gap:8px}
+  .about .acc details{padding:0 16px}
+  .about .acc summary{padding:11px 0;font-size:14px}
+  .about .acc summary small{display:none}
+  .about .acc summary::after{width:16px;height:16px}
+  .alinks a{padding:0 20px;font-size:12px}
   .moni{width:200px}
   .pills{left:12px;right:12px;gap:6px;justify-content:space-between}
   .pills a{padding:9px 0;flex:1;text-align:center;font-size:11px;letter-spacing:.1em}
@@ -507,8 +515,11 @@ section{position:relative;overflow-x:clip}
   <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 160 C360 160 1080 160 1440 160 L1440 160 Z"/></svg>
   <div class="left">
     <div class="abub rv"><b>ABOUT</b><h2>GOOD VIBES AGENCY とは</h2></div>
+    <div class="arail" tabindex="0" role="region" aria-label="GOOD VIBES AGENCYの概要">
+    <div class="apanel"><span class="apn">01 / 04</span>
     <p class="desc rv">株式会社GOOD VIBES AGENCYは、東京・渋谷のPR・インフルエンサーエージェンシーです。インフルエンサーのキャスティング、UGC（口コミ）施策、@cosme・LIPS・Amazonの口コミ施策、イベント集客、旅の協賛企画、社員インフルエンサーの育成（PROSTA）、所属インフルエンサーのマネジメント、AI検索対策（AIMO）を提供しています。2025年3月に設立しました。</p>
-
+    </div>
+    <div class="apanel"><span class="apn">02 / 04</span>
     <h3 class="no rv">数字で見る GVA</h3>
     <ul class="figs rv">
       <li><span>インフルエンサーネットワーク（全体）</span><strong>4,500+</strong></li>
@@ -519,7 +530,8 @@ section{position:relative;overflow-x:clip}
       <li><span>エンゲージメント率（大型インフルエンサー比・最大）</span><strong>×8</strong></li>
     </ul>
     <p class="note">掲載の数字は当サイトの各サービスページの記載に基づきます（2026年12月時点）。×8の出典：UGC口コミ施策ページ「GVA支援ブランドの実績データ」（2026年1月）。</p>
-
+    </div>
+    <div class="apanel"><span class="apn">03 / 04</span>
     <h3 class="no rv">対応している領域</h3>
     <div class="acc rv">
       <details><summary><span>インフルエンサーのキャスティング<small>CASTING</small></span></summary><div class="in">目的に合わせて、インフルエンサーのリストを作成して提案します。インフルエンサーネットワークは 4,500+ です。</div></details>
@@ -531,7 +543,8 @@ section{position:relative;overflow-x:clip}
       <details><summary><span>インフルエンサーマネジメント<small>MANAGEMENT</small></span></summary><div class="in">Instagram・TikTok を中心に活躍するインフルエンサー・クリエイターの案件獲得、企画・進行、ブランディング、キャリア設計を行います。所属インフルエンサーは 15名 です。</div></details>
       <details><summary><span>AI検索対策（AIMO）<small>AIMO</small></span></summary><div class="in">ChatGPT・Gemini・Google AIモードなど5つのAIが御社をどう答えているかを計測し、AIが参照する情報を整える支援です。<a href="https://ai-aimo.com/" target="_blank" rel="noopener">ai-aimo.com</a></div></details>
     </div>
-
+    </div>
+    <div class="apanel"><span class="apn">04 / 04</span>
     <h3 class="no rv">向いているお客様</h3>
     <div class="acc rv">
       <details><summary><span>美容・アパレル・新店・旅行などの企業<small>FOR YOU</small></span></summary><div class="in">美容・コスメ、スキンケア、ヘアケア、アパレル、サプリメントなど、SNSの口コミや体験を起点に認知・購買を増やしたい企業です。新店や展示会で来場者を増やしたい企業、@cosme・LIPS・Amazonの口コミを増やしたい企業、旅行・ホテル・航空などの協賛企画を検討している企業にも対応します。</div></details>
@@ -539,6 +552,8 @@ section{position:relative;overflow-x:clip}
 
     <h3 class="no rv">よくある質問と支援事例</h3>
     <div class="alinks rv"><a href="/faq">よくある質問</a><a href="/cases">支援事例</a></div>
+    </div>
+    </div>
   </div>
   <div class="stick"><p class="vt v">体験を、<br>仕掛ける<br>会社です。</p></div>
   <div class="stick art">
