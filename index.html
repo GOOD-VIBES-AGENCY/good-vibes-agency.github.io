@@ -227,7 +227,7 @@ section{position:relative;overflow-x:clip}
 .about .left{padding:20vh 0 22vh}
 .about .abub{align-self:flex-start;margin-bottom:12px}
 .arail,.apanel{display:contents}
-.apn{display:none}
+.apn,.adots{display:none}
 .bb{transform-box:fill-box;transform-origin:50% 100%}
 .bb.f{animation:bob 3.6s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-8px)}}
@@ -316,6 +316,9 @@ section{position:relative;overflow-x:clip}
   .about .acc summary::after{width:16px;height:16px}
   .alinks a{padding:0 20px;font-size:12px}
   .apanel .note{margin-top:auto}
+  .adots{grid-column:1/-1;display:flex;justify-content:center;gap:10px;margin-top:-8px}
+  .adots i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.35;transition:opacity .3s,transform .3s;cursor:pointer}
+  .adots i.on{opacity:1;transform:scale(1.25)}
   .moni{width:200px}
   .pills{left:12px;right:12px;gap:6px;justify-content:space-between}
   .pills a{padding:9px 0;flex:1;text-align:center;font-size:11px;letter-spacing:.1em}
@@ -555,6 +558,7 @@ section{position:relative;overflow-x:clip}
     <div class="alinks rv"><a href="/faq">よくある質問</a><a href="/cases">支援事例</a></div>
     </div>
     </div>
+    <div class="adots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
   </div>
   <div class="stick"><p class="vt v">体験を、<br>仕掛ける<br>会社です。</p></div>
   <div class="stick art">
@@ -721,6 +725,11 @@ if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     deck('.svc .stage');
   });
 }
+</script>
+<script>
+(()=>{const r=document.querySelector('.arail'),d=[...document.querySelectorAll('.adots i')];if(!r)return;
+const ps=[...r.children];const set=()=>{const c=r.scrollLeft+r.clientWidth/2;let k=0,m=1e9;ps.forEach((p,i)=>{const x=Math.abs(p.offsetLeft+p.offsetWidth/2-c);if(x<m){m=x;k=i}});d.forEach((e,i)=>e.classList.toggle('on',i===k))};
+r.addEventListener('scroll',set,{passive:true});d.forEach((e,i)=>e.addEventListener('click',()=>r.scrollTo({left:ps[i].offsetLeft-(r.clientWidth-ps[i].offsetWidth)/2,behavior:'smooth'})));})();
 </script>
 </body>
 </html>
