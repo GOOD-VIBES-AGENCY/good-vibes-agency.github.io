@@ -57,6 +57,7 @@ a{color:inherit;text-decoration:none}
 .card{position:relative;width:min(62.13vw,242px);overflow:visible;padding-bottom:44px;scroll-margin-top:88px}
 .card .body{scroll-margin-top:96px}
 .listpage{padding-bottom:188px}
+.listpage .card{scroll-margin-bottom:calc(var(--pill-clear, 77px) + 28px)}
 .listpage .card time{display:block;font-size:13px;letter-spacing:.08em;font-weight:500}
 .deck{position:absolute;left:50%;top:0;width:100%;aspect-ratio:9/16;transform:translateX(-50%);pointer-events:none;overflow:visible}
 .sheet{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;border-radius:3.733vw;box-shadow:none}
@@ -637,17 +638,39 @@ a{color:inherit;text-decoration:none}
       }
     }
     var fitted=stacked ? card.style.width : photo.style.width;
-    if(!fitted) return;
-    cards.forEach(function(item, idx){
-      if(!idx) return;
-      var p=item.querySelector(".photo");
-      var d=item.querySelector(".deck");
-      if(stacked) item.style.width=fitted;
-      else {
-        if(p) p.style.width=fitted;
-        if(d) d.style.width=fitted;
-      }
-    });
+    if(fitted){
+      cards.forEach(function(item, idx){
+        if(!idx) return;
+        var p=item.querySelector(".photo");
+        var d=item.querySelector(".deck");
+        if(stacked) item.style.width=fitted;
+        else {
+          if(p) p.style.width=fitted;
+          if(d) d.style.width=fitted;
+        }
+      });
+    }
+    separateNext(cards);
+  }
+  function cardTop(item){
+    var top=item.getBoundingClientRect().top;
+    var nodes=item.querySelectorAll(".photo,.sheet,.tape-top");
+    for(var i=0;i<nodes.length;i++){
+      top=Math.min(top, nodes[i].getBoundingClientRect().top);
+    }
+    return top;
+  }
+  function separateNext(cards){
+    var stack=document.querySelector(".listpage .stack");
+    if(stack) stack.style.gap="";
+    if(!stack || cards.length<2) return;
+    var pills=document.querySelector(".pills");
+    if(!pills) return;
+    var floor=Math.max(innerHeight, pills.getBoundingClientRect().bottom)+12;
+    var extra=floor-cardTop(cards[1]);
+    if(extra<=0) return;
+    var gap=parseFloat(getComputedStyle(stack).rowGap || getComputedStyle(stack).gap) || 0;
+    stack.style.gap=(gap+extra)+"px";
   }
   function fitHero(){
     var hero=document.querySelector(".hero");
