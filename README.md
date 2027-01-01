@@ -21,7 +21,14 @@ draft: false
 ---
 
 本文。画像は `![説明](figure.png)` と書く。
+
+## よくある質問
+
+### 質問文
+回答文。
 ```
+
+目次は本文の `##` 見出しから自動で作ります。`## よくある質問` 以下の `###` が質問、続く文章が回答です。
 
 3. ビルドする。
 
@@ -41,4 +48,12 @@ python3 tools/build_column.py
 python3 tools/build_column.py --production
 ```
 
-または `content/column/config.json` の `includeSamples` を `false` にしてからビルドします。`main` へ入れる前に、この状態で一覧が空になることを確認してください。公開はオーナーの確認後です。
+または `content/column/config.json` の `includeSamples` を `false` にしてからビルドします。
+
+マージ前にサンプルを外した本番状態をコミットするには、このブランチ上で次を実行します。
+
+```bash
+python3 tools/build_column.py --production
+```
+
+そのあと `column/` と `sitemap.xml` をコミットします。一覧は「公開中の記事はまだありません。」になり、`column/sample-column/` は出力されません。`main` へ入れる前に、この状態を確認してください。公開はオーナーの確認後です。確認用のサンプル表示に戻すときは、`includeSamples` を `true` に戻して `python3 tools/build_column.py` を実行します。
