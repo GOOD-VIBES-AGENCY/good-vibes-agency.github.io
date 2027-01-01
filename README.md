@@ -4,7 +4,7 @@
 
 `/gva-ugc-lp/` や `/gva-kuchikomi-lp/` は別リポジトリの Pages で、このリポジトリのファイルではありません。
 
-## コラム記事の追加
+## COLUMN記事の追加
 
 1. `content/column/posts/<slug>/` を作る。`<slug>` は半角英小文字・数字・ハイフン。
 2. 同じフォルダに `index.md` と画像を置く。先頭は次の形式。
@@ -15,12 +15,12 @@ title: 記事タイトル
 date: 2027-01-01
 updated: 2027-01-01
 description: 一覧と検索結果に出す概要
-thumbnail: thumb.png
+thumbnail: thumb.jpg
 sample: false
 draft: false
 ---
 
-本文。画像は `![説明](figure.png)` と書く。
+本文。画像は `![説明](figure.jpg)` と書く。
 
 ## よくある質問
 

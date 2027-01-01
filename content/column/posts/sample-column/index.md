@@ -1,14 +1,14 @@
 ---
-title: 【サンプル】コラム掲載の確認用記事
+title: 【サンプル】COLUMN掲載の確認用記事
 date: 2027-01-01
 updated: 2027-01-01
 description: 公開前の表示確認用サンプルです。本番の記事一覧・検索結果・サイトマップには出しません。
-thumbnail: thumb.png
+thumbnail: thumb.jpg
 sample: true
 draft: false
 ---
 
-このページは、コラム欄の見た目と項目を確認するためのサンプルです。GOOD VIBES AGENCY の公開記事ではありません。
+このページは、COLUMN欄の見た目と項目を確認するためのサンプルです。GOOD VIBES AGENCY の公開記事ではありません。
 
 ## このサンプルで確認できること
 
@@ -18,7 +18,7 @@ draft: false
 - 目次とよくある質問
 - 記事末尾のお問い合わせ導線
 
-![コラム欄の確認用サンプル図](figure.png)
+![COLUMN欄の確認用サンプル図](figure.jpg)
 
 本文と図は、オーナーが確認して公開を指示した原稿だけを載せます。原稿の置き場は Google ドキュメントです。
 
